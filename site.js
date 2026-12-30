@@ -23,8 +23,10 @@ function bindPublications(t) {
   const pi=/\b(?:Song[\s‐‑–-]*Bo|S\.?[\s‐‑–-]*B\.?)\s+Zhang\b|张松波/gi;
   const label=year=>year || t('年份不详','Undated');
   // Number the full list once so filtering never changes a reference number.
-  const records=scholarPapers.map(({year,title,authors,venue,url,doi,citations,arxiv,preprintUrl,aliases},i)=>{
-    const authorLine=escape(authors).replace(pi,'<strong>$&</strong>');
+  const role=t('通讯作者','Corresponding author');
+  const star=`<sup class="pub-corresponding" title="${role}" aria-label="${role}">*</sup>`;
+  const records=scholarPapers.map(({year,title,authors,venue,url,doi,arxiv,preprintUrl,aliases,corresponding},i)=>{
+    const authorLine=escape(authors).replace(pi,name=>`<strong>${name}${corresponding?star:''}</strong>`);
     const names=authorLine.includes('<strong>')?'Song-Bo Zhang SB Zhang 张松波':'';
     const keywords=normalize([title,authors,venue,label(year),doi,names,arxiv,aliases].join(' '));
     const id=(doi||'').trim().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i,'');
@@ -33,12 +35,15 @@ function bindPublications(t) {
     const archive=/^\d{4}\.\d{4,5}$/.test(arxiv||'')?'https://arxiv.org/abs/'+arxiv:'';
     const href=doiURL||archive||article;
     const detail=[];
-    if(venue&&!venue.startsWith('arXiv:'))detail.push(`<span class="pub-venue">${escape(venue)} (${year})</span>`);
-    if(doiURL)detail.push(`<a href="${escape(doiURL)}" aria-label="DOI ${escape(id)}">DOI ↗</a>`);
+    if(venue&&!venue.startsWith('arXiv:')){
+      const reference=`${escape(venue)} (${year})`;
+      detail.push(doiURL
+        ? `<a class="pub-venue" href="${escape(doiURL)}">${reference}</a>`
+        : `<span class="pub-venue">${reference}</span>`);
+    }
     if(archive)detail.push(`<a href="${archive}">arXiv:${arxiv} ↗</a>`);
     detail.push(`<a href="${escape(article)}">Scholar ↗</a>`);
     if(preprintUrl)detail.push(`<a href="${escape(preprintUrl)}">${t('预印本记录','Preprint record')} ↗</a>`);
-    if(Number.isFinite(citations))detail.push(`<span>${t(`被引 ${citations} 次`,`Cited by ${citations}`)}</span>`);
     return {year,keywords,html:`<article class="paper">
       <span class="pub-number">${scholarPapers.length-i}</span>
       <div><h3><a href="${escape(href)}">${escape(title)}</a></h3>
