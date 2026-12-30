@@ -134,18 +134,22 @@ const intro=t('张松波，合肥国家实验室研究员、中国科学技术�
 const profile='<div class="feature profile"><img src="5270.jpg" alt="Song-Bo Zhang"><div><h3>'+t('张松波研究员','Song-Bo Zhang')+'</h3><p>'+intro+'</p><a class="more" href="'+ustc+'index.htm">'+t('中科大教师主页','USTC profile')+'</a>　<a class="more" href="'+scholar+'">Google Scholar</a></div></div>';
 let html='';
 if(page===0)html=`
-<section class="wrap hero">
+<section class="mast"><div class="wrap hero">
   <div class="lead">
-    <div class="eyebrow">${t('合肥国家实验室 · 中国科学技术大学 ','Hefei National Laboratory · USTC')}</div>
-    <h1>${t('非常规量子物态<br>研究组','Unconventional<br>Quantum States<br>of Matter')}</h1>
-    <p>${t('张松波课题组通过理论建模与数值计算，研究磁性、超导与拓扑之间的联系。','We are the Song-Bo Zhang group at the University of Science and Technology of China. We study how magnetism, superconductivity and topology interact in quantum materials.')}</p>
-    <p class="invite"><a href="#join">${t('欢迎本科生、博士生和博士后加入我们','Undergraduate, PhD and postdoctoral opportunities')} <span>→</span></a></p>
+    <div class="eyebrow">${t('中国科学技术大学 · 合肥国家实验室','USTC · Hefei National Laboratory')}</div>
+    <h1>${t('张松波课题组','Song-Bo Zhang<br>Research Group')}</h1>
+    <p>${t('非常规量子物态研究','Unconventional Quantum States of Matter')}</p>
   </div>
   <figure>
     <a id="illustration" href="#research"></a>
     <figcaption><a id="caption" href="#research" aria-live="polite"></a>
-    <div class="dots">${topics.slice(0,3).map(([name],i)=>'<button aria-label="'+name+'" data-slide="'+i+'"></button>').join('')}</div></figcaption>
+    <div class="dots">${topics.slice(0,3).map(([name],i)=>'<button aria-label="'+(i?name:t('磁性与库珀配对','Magnetism and Cooper pairing'))+'" data-slide="'+i+'"></button>').join('')}</div></figcaption>
   </figure>
+</div></section>
+<section class="wrap groupIntro"><h2>${t('课题组简介','Our Research Group')}</h2><div>
+    <p>${t('张松波课题组通过理论建模与数值计算，研究磁性、超导与拓扑之间的联系。','We are the Song-Bo Zhang group at the University of Science and Technology of China. We study how magnetism, superconductivity and topology interact in quantum materials.')}</p>
+    <p class="invite"><a href="#join">${t('欢迎本科生、博士生和博士后加入我们','Undergraduate, PhD and postdoctoral opportunities')} <span>→</span></a></p>
+  </div>
 </section>
 <section class="pale"><div class="wrap block split">
   <div>${head(1,'Research')}${topics.map(([name,q],i)=>'<a class="topic" href="#research" data-topic="'+i+'"><h3>'+name+'</h3><p>'+q+'</p></a>').join('')}</div>
@@ -175,7 +179,7 @@ if(!page){
   function change(i){
     slide=i;
     const captions=[
-      bandCaption,
+      t('Kagome 晶格上的蓝金三叶结、交替排列的磁铁与等自旋库珀对','Blue and gold trefoil with alternating magnets and an equal-spin Cooper pair over a kagome lattice'),
       t('交错磁体中的有限动量配对','Finite-momentum pairing in an altermagnet'),
       t('错位电荷密度波中的边缘态','Edge modes in shifted charge density waves')
     ];
@@ -184,8 +188,9 @@ if(!page){
     caption.textContent=i?captions[i]:'';
     caption.parentElement.style.justifyContent=i?'space-between':'center';
     image.dataset.topic=caption.dataset.topic=i;
+
     image.setAttribute('aria-label',captions[i]);
-    image.innerHTML=i?'<img alt="" src="fig'+topics[i][4]+'.png">':`<img src="${spinFigure}" alt="${bandCaption}" width="1633" height="963" fetchpriority="high">`;
+    image.innerHTML=i?'<img alt="" src="fig'+topics[i][4]+'.png">':`<img src="kagome-silk.webp" alt="${captions[0]}" width="1254" height="1254" fetchpriority="high">`;
     document.querySelectorAll('.dots button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
   }
   document.querySelectorAll('.dots button').forEach((b,i)=>b.onclick=()=>change(i));
