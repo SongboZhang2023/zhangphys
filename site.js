@@ -136,7 +136,7 @@ let html='';
 if(page===0)html=`
 <section class="mast"><div class="wrap hero">
   <div class="lead">
-    <div class="eyebrow">${t('中国科学技术大学 · 合肥国家实验室','USTC · Hefei National Laboratory')}</div>
+    <div class="eyebrow">${t(' 合肥国家实验室 · 中国科学技术大学','Hefei National Laboratory · USTC')}</div>
     <h1>${t('张松波课题组','Song-Bo Zhang<br>Research Group')}</h1>
     <p>${t('非常规量子物态研究','Unconventional Quantum States of Matter')}</p>
   </div>
