@@ -152,7 +152,8 @@ input{width:100%}
 .pub-year .paper p{margin-top:6px;font-size:15.5px;line-height:1.55}
 .pub-authors{color:#42596d}
 .pub-authors strong{font-weight:650;color:var(--ink)}
-.pub-corresponding{vertical-align:super;font-size:.8em;line-height:0;margin-left:.06em;color:var(--blue)}
+.pub-corresponding,.pub-equal{vertical-align:super;font-size:.8em;line-height:0;margin-left:.06em;color:var(--blue)}
+.pub-equal{font-size:.68em;font-weight:600}
 .pub-year .paper .pub-details{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 0;font-size:14px;color:#546d81}
 .pub-details>*:not(:last-child):after{content:'·';margin:0 10px;color:#7790a5;display:inline-block}
 .pub-details .pub-venue{color:#284766;font-weight:500;font-size:15px}

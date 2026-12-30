@@ -20,13 +20,23 @@ function bindPublications(t) {
   const escape=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const normalize=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
     .replace(/[‐‑–—-]/g,' ').replace(/[.,]/g,'').replace(/\s+/g,' ').trim();
-  const pi=/\b(?:Song[\s‐‑–-]*Bo|S\.?[\s‐‑–-]*B\.?)\s+Zhang\b|张松波/gi;
+  const pi=/^(?:Song[\s‐‑–-]*Bo|S\.?[\s‐‑–-]*B\.?)\s+Zhang$|^张松波$/i;
   const label=year=>year || t('年份不详','Undated');
   // Number the full list once so filtering never changes a reference number.
-  const role=t('通讯作者','Corresponding author');
-  const star=`<sup class="pub-corresponding" title="${role}" aria-label="${role}">*</sup>`;
-  const records=scholarPapers.map(({year,title,authors,venue,url,doi,arxiv,preprintUrl,aliases,corresponding},i)=>{
-    const authorLine=escape(authors).replace(pi,name=>`<strong>${name}${corresponding?star:''}</strong>`);
+  const records=scholarPapers.map(({year,title,authors,venue,url,doi,arxiv,preprintUrl,aliases,corresponding=[],coFirst=[]},i)=>{
+    const role=corresponding.length>1?t('共同通讯作者','Co-corresponding author'):t('通讯作者','Corresponding author');
+    const star=`<sup class="pub-corresponding" title="${role}" aria-label="${role}">*</sup>`;
+    const byline=authors.split(', ');
+    const shorten=byline.length>10;
+    const equalLabel=t('共同第一作者','Co-first author');
+    const tooltip=shorten?equalLabel+' · '+escape(coFirst.join(t('、',' · '))):equalLabel;
+    const hash=`<sup class="pub-equal" title="${tooltip}" aria-label="${tooltip}">#</sup>`;
+    const authorLine=byline.filter((name,j)=>!shorten||j<2||pi.test(name)).map(name=>{
+      const own=pi.test(name);
+      const credit=escape(own&&shorten?'Song-Bo Zhang':name)
+        +(coFirst.includes(name)?hash:'')+(corresponding.includes(name)?star:'');
+      return own?`<strong>${credit}</strong>`:credit;
+    }).join(', ')+(shorten?', <em>et al.</em>':'');
     const names=authorLine.includes('<strong>')?'Song-Bo Zhang SB Zhang 张松波':'';
     const keywords=normalize([title,authors,venue,label(year),doi,names,arxiv,aliases].join(' '));
     const id=(doi||'').trim().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i,'');
