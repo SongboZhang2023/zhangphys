@@ -5,8 +5,9 @@ const t=(a,b)=>en?b:a,labels=t(['首页','研究方向','团队成员','论文�
 document.documentElement.lang=t('zh-CN','en');document.title=labels[page]+' | Zhang Phys · '+t('张松波课题组','Song-Bo Zhang Group');
 $('nav').innerHTML=ids.map((id,i)=>'<a class="'+(page===i?'active':'')+'" href="#'+id+'">'+labels[i]+'</a>').join('');
 $('#lang').textContent=t('EN','中文');$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
+const bandCaption=t('交错磁体的自旋劈裂能带示意图','Spin-split bands in an altermagnet (schematic)');
 const topics=[
-[t('交错磁体','Altermagnetism'),t('没有净磁矩的材料能产生自旋极化电流吗？','Can a material with zero net magnetization carry a spin-polarized current?'),t('我们从晶体对称性和自旋排列出发，研究交错磁体中的电子输运。通过计算相邻两层之间的库仑拖曳，我们探索如何从电流的方向识别交错磁序。','We study how crystal symmetry and spin order affect transport. Coulomb drag between adjacent layers offers a way to detect altermagnetic order through the direction of a current.'),4,0],
+[t('交错磁体','Altermagnetism'),t('没有净磁矩的材料能产生自旋极化电流吗？','Can a material with zero net magnetization carry a spin-polarized current?'),t('我们从晶体对称性和自旋排列出发，研究交错磁体中的电子输运。通过计算相邻两层之间的库仑拖曳，我们探索如何从电流的方向识别交错磁序。','We study how crystal symmetry and spin order affect transport. Coulomb drag between adjacent layers offers a way to detect altermagnetic order through the direction of a current.'),4,null],
 [t('非常规超导','Unconventional superconductivity'),t('在磁性材料中，配对电子为何会获得非零总动量？','Why can paired electrons acquire a finite total momentum in a magnet?'),t('当超导体与交错磁体相接时，库珀对进入磁性层，配对关联随距离振荡。我们研究这一现象如何改变约瑟夫森结中的超电流。','At the interface with a superconductor, Cooper pairs enter an altermagnet and pairing correlations oscillate with distance. We investigate how this changes the supercurrent in a Josephson junction.'),7,0],
 [t('拓扑量子物态','Topological states'),t('为什么电荷密度波的边界会出现新的电子态？','Why do new electronic states appear at the boundary of a charge density wave?'),t('我们建立准一维链的耦合模型，研究电荷密度波的相对位移如何改变边界能谱，并将理论预测与材料实验中的观测联系起来。','We model coupled chains to understand how shifts between charge density waves shape the boundary spectrum and compare our predictions with experiments.'),8,2],
 [t('非厄米物理','Non-Hermitian physics'),t('磁场能让电子态更集中在样品角落吗？','Can magnetic fields concentrate states at the corners of a sample?'),t('我们研究开放系统中大量本征态聚集到边界的现象，分析磁场对二阶非厄米趋肤效应的影响。','We investigate how a magnetic field enhances the accumulation of eigenstates at corners through the second-order non-Hermitian skin effect.'),9,1]];
@@ -36,7 +37,12 @@ if(page===0)html=`
 <section class="wrap block">${head(2,'People')}${profile}</section>`;
 else{
 let body='';
-if(page===1)body=topics.map(([name,q,d,i,f],j)=>`<article id="topic${j}" class="feature"><a href="fig${f}.png"><img src="fig${f}.png" alt="${name}"></a><div><span class="label">${name}</span><h3>${q}</h3><p>${d}</p><a class="more" href="${link(i)}">${papers[i][1]} (${papers[i][0]})</a></div></article>`).join('');
+if(page===1)body=topics.map(([name,q,d,i,f],j)=>{
+  const figure=f===null
+    ? `<canvas id="spin-bands" role="img" aria-label="${bandCaption}" style="width:100%;max-width:450px;min-width:0;height:auto;margin:auto"></canvas>`
+    : `<a href="fig${f}.png"><img src="fig${f}.png" alt="${name}"></a>`;
+  return `<article id="topic${j}" class="feature">${figure}<div><span class="label">${name}</span><h3>${q}</h3><p>${d}</p><a class="more" href="${link(i)}">${papers[i][1]} (${papers[i][0]})</a></div></article>`;
+}).join('');
 if(page===2)body=profile+'<div class="block people">'+group.slice(1).map(([id,a,b,c,d])=>`<a href="${ustc}tdcy/886057/content/${id}.htm">${id<5300?'<img loading="lazy" alt="'+a+'" src="'+id+'.jpg">':'<span class="initial">'+b.split(' ').map(w=>w[0]).join('')+'</span>'}<h3>${t(a,b)}</h3><p>${t(c,d)}</p></a>`).join('')+'</div>';
 if(page===3)body=`<div class="row"><input type="search" aria-label="Search" placeholder="${t('搜索论文标题、作者、期刊或年份','Search titles, authors, journals or years')}"><a href="${scholar}">Google Scholar</a></div><div id="results"></div>`;
 if(page===4)body=news.map(event).join('');
@@ -47,12 +53,13 @@ if(page===5)body='<div class="join">'+[
 html='<section class="title"><div class="wrap"><h1>'+labels[page]+'</h1><p>'+[null,t('凝聚态理论与计算物理','Condensed matter theory and computation'),t('非常规量子物态研究组','Song-Bo Zhang Group'),t('精选论文 · 完整列表见 Google Scholar','Selected papers · Full list on Google Scholar'),t('研究进展与论文发表','Research and publication updates'),mail][page]+'</p></div></section><div class="wrap block">'+body+'</div>'
 }
 $('main').innerHTML=html;
+if(page===1)drawBands($('#spin-bands'));
 $('footer').innerHTML='<div class="wrap row"><div><strong>ZHANG PHYS　·　'+t('张松波课题组','Song-Bo Zhang Group')+'</strong><p>'+t('合肥市金寨路 96 号 · 中国科学技术大学物质科研楼 B0915','Room B0915, Material Science Building, USTC, 96 Jinzhai Road, Hefei')+'</p></div><a href="mailto:'+mail+'">'+mail+'</a></div>';
 if(!page){
   function change(i){
     slide=i;
     const captions=[
-      t('交错磁体的自旋劈裂能带示意图','Spin-split bands in an altermagnet (schematic)'),
+      bandCaption,
       t('交错磁体中的有限动量配对','Finite-momentum pairing in an altermagnet'),
       t('错位电荷密度波中的边缘态','Edge modes in shifted charge density waves')
     ];
