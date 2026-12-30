@@ -10,7 +10,7 @@ function publicationPage(t,title) {
     ${items.length?`<div class="pub-search"><input id="paper-search" type="search" aria-label="${prompt}" placeholder="${prompt}" aria-controls="results" autocomplete="off"><output for="paper-search" id="pub-status"></output></div>`:''}
   </div></section>
   ${items.length?`<div class="wrap pub-library"><aside class="pub-years" aria-label="${t('按年份浏览','Browse by year')}">
-    <b>${t('年份','Year')}</b><div id="year-links"></div>
+    <b>${t('年份','Year')}</b><div id="year-links"></div> 
   </aside><div id="results"></div></div>`:''}`;
 }
 
@@ -135,18 +135,13 @@ const profile='<div class="feature profile"><img src="5270.jpg" alt="Song-Bo Zha
 let html='';
 if(page===0)html=`
 <section class="mast"><div class="wrap hero">
-  <div class="lead">
-    <div class="eyebrow">${t(' 合肥国家实验室 · 中国科学技术大学','Hefei National Laboratory · USTC')}</div>
-    <h1>${t('张松波课题组','Song-Bo Zhang<br>Research Group')}</h1>
-    <p>${t('非常规量子物态研究','Unconventional Quantum States of Matter')}</p>
-  </div>
   <figure>
     <a id="illustration" href="#research"></a>
     <figcaption><a id="caption" href="#research" aria-live="polite"></a>
     <div class="dots">${topics.slice(0,3).map(([name],i)=>'<button aria-label="'+(i?name:t('磁性与库珀配对','Magnetism and Cooper pairing'))+'" data-slide="'+i+'"></button>').join('')}</div></figcaption>
   </figure>
 </div></section>
-<section class="wrap groupIntro"><h2>${t('课题组简介','Our Research Group')}</h2><div>
+<section class="wrap groupIntro"><h1>${t('课题组简介','Our Research Group')}</h1><div>
     <p>${t('张松波课题组通过理论建模与数值计算，研究磁性、超导与拓扑之间的联系。','We are the Song-Bo Zhang group at the University of Science and Technology of China. We study how magnetism, superconductivity and topology interact in quantum materials.')}</p>
     <p class="invite"><a href="#join">${t('欢迎本科生、博士生和博士后加入我们','Undergraduate, PhD and postdoctoral opportunities')} <span>→</span></a></p>
   </div>

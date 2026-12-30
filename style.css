@@ -184,11 +184,8 @@ input{width:100%}
 .pub-year .paper .pub-details{font-size:13px}
 }
 
-.mast{background:radial-gradient(ellipse at 35% 55%,#0c304e,transparent 64%),#03152b;color:white;overflow:hidden}
-.mast .hero{width:min(90%,1380px);grid-template-columns:48% 52%;gap:0;padding:0}
-.mast .eyebrow{color:#90dbe7;letter-spacing:.14em;font-size:clamp(11px,1vw,15px);margin-bottom:22px}
-.mast h1{font-size:clamp(44px,5.6vw,86px);line-height:1.03;color:white}
-.mast .lead p{font:italic clamp(17px,1.86vw,29px) Georgia,serif;color:#deebf8;margin-top:24px}
+.mast{background:radial-gradient(ellipse at 50% 55%,#0c304e,transparent 64%),#03152b;color:white;overflow:hidden}
+.mast .hero{width:min(90%,800px);grid-template-columns:100%;gap:0;padding:0}
 .mast figure{position:relative}
 .mast #illustration{height:clamp(370px,35vw,550px);aspect-ratio:auto}
 .mast #illustration img{height:100%;width:auto;max-height:clamp(370px,35vw,550px);object-fit:contain}
@@ -200,15 +197,13 @@ input{width:100%}
 .mast .dots button:after{background:#718498}
 .mast .dots button[aria-pressed=true]:after,.mast .dots button:hover:after{background:#91f5ff}
 .groupIntro{display:grid;grid-template-columns:30% 1fr;gap:4%;padding:42px 0}
-.groupIntro h2:after{content:'';display:block;width:52px;height:3px;background:#07879b;margin-top:16px}
+.groupIntro h1{font-size:34px;letter-spacing:normal}
+.groupIntro h1:after{content:'';display:block;width:52px;height:3px;background:#07879b;margin-top:16px}
 .groupIntro .invite{font-weight:600;font-size:15px;margin-top:12px}
 @media(max-width:740px){
-.mast .hero,.groupIntro{grid-template-columns:100%;gap:14px;padding:30px 0 0}
-.mast h1{font-size:clamp(36px,10vw,58px)}
-.mast .eyebrow{font-size:10px;margin-bottom:14px}
-.mast .lead p{margin-top:14px;font-size:clamp(15px,4.35vw,22px)}
+.groupIntro h1{font-size:29px}
 .mast #illustration{height:min(89vw,470px)}
 .mast #illustration img{max-height:min(89vw,470px)}
 .mast figcaption{position:static}
-.groupIntro{padding:28px 0}
+.groupIntro{grid-template-columns:100%;gap:14px;padding:28px 0}
 }
