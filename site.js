@@ -5,7 +5,8 @@ const t=(a,b)=>en?b:a,labels=t(['首页','研究方向','团队成员','论文�
 document.documentElement.lang=t('zh-CN','en');document.title=labels[page]+' | Zhang Phys · '+t('张松波课题组','Song-Bo Zhang Group');
 $('nav').innerHTML=ids.map((id,i)=>'<a class="'+(page===i?'active':'')+'" href="#'+id+'">'+labels[i]+'</a>').join('');
 $('#lang').textContent=t('EN','中文');$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
-const bandCaption=t('交错磁体的自旋劈裂能带示意图','Spin-split bands in an altermagnet (schematic)');
+const bandCaption=t('交错磁体：实空间中反向排列的自旋，动量空间中沿不同方向反号的自旋劈裂','Altermagnet with opposite spins in real space and spin splitting that reverses sign between momentum directions');
+const spinFigure='altermagnet-spins.jpg';
 const topics=[
 [t('交错磁体','Altermagnetism'),t('没有净磁矩的材料能产生自旋极化电流吗？','Can a material with zero net magnetization carry a spin-polarized current?'),t('我们从晶体对称性和自旋排列出发，研究交错磁体中的电子输运。通过计算相邻两层之间的库仑拖曳，我们探索如何从电流的方向识别交错磁序。','We study how crystal symmetry and spin order affect transport. Coulomb drag between adjacent layers offers a way to detect altermagnetic order through the direction of a current.'),4,null],
 [t('非常规超导','Unconventional superconductivity'),t('在磁性材料中，配对电子为何会获得非零总动量？','Why can paired electrons acquire a finite total momentum in a magnet?'),t('当超导体与交错磁体相接时，库珀对进入磁性层，配对关联随距离振荡。我们研究这一现象如何改变约瑟夫森结中的超电流。','At the interface with a superconductor, Cooper pairs enter an altermagnet and pairing correlations oscillate with distance. We investigate how this changes the supercurrent in a Josephson junction.'),7,0],
@@ -39,7 +40,7 @@ else{
 let body='';
 if(page===1)body=topics.map(([name,q,d,i,f],j)=>{
   const figure=f===null
-    ? `<canvas id="spin-bands" role="img" aria-label="${bandCaption}" style="width:100%;max-width:450px;min-width:0;height:auto;margin:auto"></canvas>`
+    ? `<a href="${spinFigure}" style="min-width:0"><img src="${spinFigure}" width="1633" height="963" style="width:100%;height:auto" alt="${bandCaption}"></a>`
     : `<a href="fig${f}.png"><img src="fig${f}.png" alt="${name}"></a>`;
   return `<article id="topic${j}" class="feature">${figure}<div><span class="label">${name}</span><h3>${q}</h3><p>${d}</p><a class="more" href="${link(i)}">${papers[i][1]} (${papers[i][0]})</a></div></article>`;
 }).join('');
@@ -53,7 +54,6 @@ if(page===5)body='<div class="join">'+[
 html='<section class="title"><div class="wrap"><h1>'+labels[page]+'</h1><p>'+[null,t('凝聚态理论与计算物理','Condensed matter theory and computation'),t('非常规量子物态研究组','Song-Bo Zhang Group'),t('精选论文 · 完整列表见 Google Scholar','Selected papers · Full list on Google Scholar'),t('研究进展与论文发表','Research and publication updates'),mail][page]+'</p></div></section><div class="wrap block">'+body+'</div>'
 }
 $('main').innerHTML=html;
-if(page===1)drawBands($('#spin-bands'));
 $('footer').innerHTML='<div class="wrap row"><div><strong>ZHANG PHYS　·　'+t('张松波课题组','Song-Bo Zhang Group')+'</strong><p>'+t('合肥市金寨路 96 号 · 中国科学技术大学物质科研楼 B0915','Room B0915, Material Science Building, USTC, 96 Jinzhai Road, Hefei')+'</p></div><a href="mailto:'+mail+'">'+mail+'</a></div>';
 if(!page){
   function change(i){
@@ -64,11 +64,12 @@ if(!page){
       t('错位电荷密度波中的边缘态','Edge modes in shifted charge density waves')
     ];
     const image=$('#illustration'),caption=$('#caption');
-    caption.textContent=captions[i];
+    caption.hidden=i===0;
+    caption.textContent=i?captions[i]:'';
+    caption.parentElement.style.justifyContent=i?'space-between':'center';
     image.dataset.topic=caption.dataset.topic=i;
     image.setAttribute('aria-label',captions[i]);
-    image.innerHTML=i?'<img alt="" src="fig'+topics[i][4]+'.png">':'<canvas aria-hidden="true"></canvas>';
-    if(!i)drawBands($('.hero canvas'));
+    image.innerHTML=i?'<img alt="" src="fig'+topics[i][4]+'.png">':`<img src="${spinFigure}" alt="${bandCaption}" width="1633" height="963" fetchpriority="high">`;
     document.querySelectorAll('.dots button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
   }
   document.querySelectorAll('.dots button').forEach((b,i)=>b.onclick=()=>change(i));
