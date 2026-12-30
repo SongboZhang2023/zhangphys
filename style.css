@@ -128,9 +128,6 @@ input{width:100%}
 
 /* Publications */
 .pub-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,36%);align-items:center;gap:32px}
-.title .pub-metrics{font-size:17px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
-.title .pub-source{font-size:14px;margin-top:5px;color:#50677c}
-.pub-source a,.pub-source time{white-space:nowrap}
 .pub-search{position:relative}
 .pub-search input{width:100%;font-size:16px;padding:13px 16px;background:white;border-color:#aebfce;border-radius:3px}
 .pub-search input:focus{outline:2px solid var(--blue);outline-offset:1px}
@@ -166,8 +163,6 @@ input{width:100%}
 .pub-library{grid-template-columns:92px minmax(0,1fr);gap:22px}
 }
 @media(max-width:740px){
-.title .pub-metrics{font-size:15px}
-.title .pub-source{font-size:13px}
 .pub-search input{padding:11px 10px}
 .pub-library{display:block;padding:0 0 40px}
 .pub-years{top:0;box-shadow:0 1px 0 var(--line)}

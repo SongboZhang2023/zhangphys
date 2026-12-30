@@ -4,21 +4,9 @@ let en=!location.search.includes('zh'),slide=0;
 let detachYears;
 function publicationPage(t,title) {
   const items=typeof scholarPapers!=='undefined' ? scholarPapers : [];
-  const info=typeof scholarInfo!=='undefined' ? scholarInfo : {};
-  const metrics=[];
-  if(items.length)metrics.push(t(`${items.length} 项成果`,`${items.length} works`));
-  if(Number.isFinite(info.citations)){
-    const n=info.citations.toLocaleString('en-US');
-    metrics.push(t(`总被引 ${n} 次`,`${n} citations`));
-  }
-  if(Number.isFinite(info.hIndex))metrics.push(t('h 指数 ','h-index ')+info.hIndex);
-  const date=info.date && /^\d{4}-\d{2}-\d{2}$/.test(info.date)
-    ? `${t('，截至 ',' as of ')}<time datetime="${info.date}">${info.date}</time>` : '';
   const prompt=t('搜索标题、作者、期刊或年份','Search titles, authors, journals or years');
   return `<section class="title pub-header"><div class="wrap pub-head">
-    <div><h1>${title}</h1>
-    <p class="pub-metrics">${metrics.join(' &nbsp;·&nbsp; ')}</p>
-    <p class="pub-source">${t('成果清单和引用数据来自 ','Works and citation metrics from ')}<a href="${scholar}">Google Scholar ↗</a>${date}</p></div>
+    <h1>${title}</h1>
     ${items.length?`<div class="pub-search"><input id="paper-search" type="search" aria-label="${prompt}" placeholder="${prompt}" aria-controls="results" autocomplete="off"><output for="paper-search" id="pub-status"></output></div>`:''}
   </div></section>
   ${items.length?`<div class="wrap pub-library"><aside class="pub-years" aria-label="${t('按年份浏览','Browse by year')}">
