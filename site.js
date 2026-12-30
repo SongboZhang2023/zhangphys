@@ -20,7 +20,7 @@ let html='';
 if(page===0)html=`
 <section class="wrap hero">
   <div class="lead">
-    <div class="eyebrow">${t('中国科学技术大学 · 合肥国家实验室','USTC · Hefei National Laboratory')}</div>
+    <div class="eyebrow">${t('合肥国家实验室 · 中国科学技术大学 ','Hefei National Laboratory · USTC')}</div>
     <h1>${t('非常规量子物态<br>研究组','Unconventional<br>Quantum States<br>of Matter')}</h1>
     <p>${t('张松波课题组通过理论建模与数值计算，研究磁性、超导与拓扑之间的联系。','We are the Song-Bo Zhang group at the University of Science and Technology of China. We study how magnetism, superconductivity and topology interact in quantum materials.')}</p>
     <p class="invite"><a href="#join">${t('欢迎本科生、博士生和博士后加入我们','Undergraduate, PhD and postdoctoral opportunities')} <span>→</span></a></p>
