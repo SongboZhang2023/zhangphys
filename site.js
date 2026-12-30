@@ -10,7 +10,7 @@ function publicationPage(t,title) {
     ${items.length?`<div class="pub-search"><input id="paper-search" type="search" aria-label="${prompt}" placeholder="${prompt}" aria-controls="results" autocomplete="off"><output for="paper-search" id="pub-status"></output></div>`:''}
   </div></section>
   ${items.length?`<div class="wrap pub-library"><aside class="pub-years" aria-label="${t('按年份浏览','Browse by year')}">
-    <b>${t('年份','Year')}</b><div id="year-links"></div> 
+    <b>${t('年份','Year')}</b><div id="year-links"></div>
   </aside><div id="results"></div></div>`:''}`;
 }
 
