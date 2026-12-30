@@ -1,0 +1,76 @@
+const $=q=>document.querySelector(q), ids=['home','research','people','publications','news','join'],ustc='https://faculty.ustc.edu.cn/SongBo_Zhang/zh_CN/',mail='songbozhang@ustc.edu.cn',scholar='https://scholar.google.com/citations?user=h8A3tfwAAAAJ';
+let en=!location.search.includes('zh'),slide=0;
+function render(){
+const t=(a,b)=>en?b:a,labels=t(['首页','研究方向','团队成员','论文成果','组内动态','加入我们'],['Home','Research','People','Publications','News','Join us']),page=Math.max(0,ids.indexOf(location.hash.slice(1)));
+document.documentElement.lang=t('zh-CN','en');document.title=labels[page]+' | Zhang Phys · '+t('张松波课题组','Song-Bo Zhang Group');
+$('nav').innerHTML=ids.map((id,i)=>'<a class="'+(page===i?'active':'')+'" href="#'+id+'">'+labels[i]+'</a>').join('');
+$('#lang').textContent=t('EN','中文');$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
+const topics=[
+[t('交错磁体','Altermagnetism'),t('没有净磁矩的材料能产生自旋极化电流吗？','Can a material with zero net magnetization carry a spin-polarized current?'),t('我们从晶体对称性和自旋排列出发，研究交错磁体中的电子输运。通过计算相邻两层之间的库仑拖曳，我们探索如何从电流的方向识别交错磁序。','We study how crystal symmetry and spin order affect transport. Coulomb drag between adjacent layers offers a way to detect altermagnetic order through the direction of a current.'),4,0],
+[t('非常规超导','Unconventional superconductivity'),t('在磁性材料中，配对电子为何会获得非零总动量？','Why can paired electrons acquire a finite total momentum in a magnet?'),t('当超导体与交错磁体相接时，库珀对进入磁性层，配对关联随距离振荡。我们研究这一现象如何改变约瑟夫森结中的超电流。','At the interface with a superconductor, Cooper pairs enter an altermagnet and pairing correlations oscillate with distance. We investigate how this changes the supercurrent in a Josephson junction.'),7,0],
+[t('拓扑量子物态','Topological states'),t('为什么电荷密度波的边界会出现新的电子态？','Why do new electronic states appear at the boundary of a charge density wave?'),t('我们建立准一维链的耦合模型，研究电荷密度波的相对位移如何改变边界能谱，并将理论预测与材料实验中的观测联系起来。','We model coupled chains to understand how shifts between charge density waves shape the boundary spectrum and compare our predictions with experiments.'),8,2],
+[t('非厄米物理','Non-Hermitian physics'),t('磁场能让电子态更集中在样品角落吗？','Can magnetic fields concentrate states at the corners of a sample?'),t('我们研究开放系统中大量本征态聚集到边界的现象，分析磁场对二阶非厄米趋肤效应的影响。','We investigate how a magnetic field enhances the accumulation of eigenstates at corners through the second-order non-Hermitian skin effect.'),9,1]];
+const news=[[0,'交错磁体中的自旋极化约瑟夫森超电流','Spin-polarized Josephson currents in altermagnets'],[1,'无序交错磁体中的边缘金属与相变','Marginal metals and phase transitions in disordered altermagnets'],[2,'非共线反铁磁体中的自旋三重态超导','Spin-triplet superconductivity in noncollinear antiferromagnets'],[3,'自旋与轨道共同作用下的交错磁性','Spin-orbital altermagnetism'],[4,'用库仑拖曳探测交错磁性 · 编辑推荐','Detecting altermagnetism via Coulomb drag · Editors’ Suggestion'],[5,'从自旋团簇构造交错磁体模型 · 编辑推荐','Designing altermagnets from spin clusters · Editors’ Suggestion']];
+const link=i=>papers[i][4].startsWith('http')?papers[i][4]:'https://doi.org/'+papers[i][4],event=([i,a,b])=>'<a class="entry" href="'+link(i)+'"><small>'+papers[i][0]+'　·　'+papers[i][1]+'</small><h3>'+t(a,b)+'</h3></a>',head=(i,title)=>'<div class="row"><h2>'+labels[i]+(en?'':'<small>'+title+'</small>')+'</h2><a href="#'+ids[i]+'">'+t('查看全部','View all')+'</a></div>';
+const intro=t('张松波，合肥国家实验室研究员、中国科学技术大学未来技术学院博士生导师。本科毕业于中山大学，博士毕业于香港大学，曾在德国维尔茨堡大学和瑞士苏黎世大学从事博士后研究。','Song-Bo Zhang is a researcher at Hefei National Laboratory and a doctoral supervisor at USTC. He studied at Sun Yat-sen University and the University of Hong Kong, followed by postdoctoral research in Würzburg and Zürich.');
+const profile='<div class="feature profile"><img src="5270.jpg" alt="Song-Bo Zhang"><div><h3>'+t('张松波研究员','Song-Bo Zhang')+'</h3><p>'+intro+'</p><a class="more" href="'+ustc+'index.htm">'+t('中科大教师主页','USTC profile')+'</a>　<a class="more" href="'+scholar+'">Google Scholar</a></div></div>';
+let html='';
+if(page===0)html=`
+<section class="wrap hero">
+  <div class="lead">
+    <div class="eyebrow">${t('中国科学技术大学 · 合肥国家实验室','USTC · Hefei National Laboratory')}</div>
+    <h1>${t('非常规量子物态<br>研究组','Unconventional<br>Quantum States<br>of Matter')}</h1>
+    <p>${t('张松波课题组通过理论建模与数值计算，研究磁性、超导与拓扑之间的联系。','We are the Song-Bo Zhang group at the University of Science and Technology of China. We study how magnetism, superconductivity and topology interact in quantum materials.')}</p>
+    <p class="invite"><a href="#join">${t('欢迎本科生、博士生和博士后加入我们','Undergraduate, PhD and postdoctoral opportunities')} <span>→</span></a></p>
+  </div>
+  <figure>
+    <a id="illustration" href="#research"></a>
+    <figcaption><a id="caption" href="#research" aria-live="polite"></a>
+    <div class="dots">${topics.slice(0,3).map(([name],i)=>'<button aria-label="'+name+'" data-slide="'+i+'"></button>').join('')}</div></figcaption>
+  </figure>
+</section>
+<section class="pale"><div class="wrap block split">
+  <div>${head(1,'Research')}${topics.map(([name,q],i)=>'<a class="topic" href="#research" data-topic="'+i+'"><h3>'+name+'</h3><p>'+q+'</p></a>').join('')}</div>
+  <div>${head(4,'News')}${news.slice(0,4).map(event).join('')}</div>
+</div></section>
+<section class="wrap block">${head(2,'People')}${profile}</section>`;
+else{
+let body='';
+if(page===1)body=topics.map(([name,q,d,i,f],j)=>`<article id="topic${j}" class="feature"><a href="fig${f}.png"><img src="fig${f}.png" alt="${name}"></a><div><span class="label">${name}</span><h3>${q}</h3><p>${d}</p><a class="more" href="${link(i)}">${papers[i][1]} (${papers[i][0]})</a></div></article>`).join('');
+if(page===2)body=profile+'<div class="block people">'+group.slice(1).map(([id,a,b,c,d])=>`<a href="${ustc}tdcy/886057/content/${id}.htm">${id<5300?'<img loading="lazy" alt="'+a+'" src="'+id+'.jpg">':'<span class="initial">'+b.split(' ').map(w=>w[0]).join('')+'</span>'}<h3>${t(a,b)}</h3><p>${t(c,d)}</p></a>`).join('')+'</div>';
+if(page===3)body=`<div class="row"><input type="search" aria-label="Search" placeholder="${t('搜索论文标题、作者、期刊或年份','Search titles, authors, journals or years')}"><a href="${scholar}">Google Scholar</a></div><div id="results"></div>`;
+if(page===4)body=news.map(event).join('');
+if(page===5)body='<div class="join">'+[
+[t('本科生毕业设计','Undergraduate thesis'),t('对凝聚态或计算物理感兴趣，欢迎来信聊聊你想探索的问题。可以介绍学过的物理课程、编程经历和可参与的时间。','Tell us which physics questions interest you, the courses you have taken, your programming experience and when you can start.')],
+[t('博士研究生','PhD studies'),t('通过中国科学技术大学未来技术学院物理学专业招收博士生，方向为凝聚态理论。请在来信中说明计划入学年份、研究兴趣和过往科研经历。具体名额和申请时间以当年招生通知为准。','Our PhD research in theoretical condensed matter physics is based in the School of Emerging Technology at USTC. Please include your intended start year, interests and research experience. Consult the current admissions notice for deadlines and availability.')],
+[t('博士后','Postdoctoral research'),t('欢迎有凝聚态理论、超导、磁性或量子输运背景的博士来信交流。建议附上简历、代表作，以及希望独立探索或合作研究的问题。','We welcome inquiries from researchers in condensed matter theory, superconductivity, magnetism and transport. Please send a CV, selected papers and a short description of your research plans.')]].map(([a,b])=>`<article class="entry"><h3>${a}</h3><p>${b}</p><a class="more" href="mailto:${mail}?subject=${encodeURIComponent(a+' · Zhang Phys')}">${t('邮件咨询','Email us')}</a></article>`).join('')+'<a class="primary" href="'+ustc+'zsxx/886069/list/index.htm">'+t('查看中科大招生信息','USTC admissions information')+'</a></div>';
+html='<section class="title"><div class="wrap"><h1>'+labels[page]+'</h1><p>'+[null,t('凝聚态理论与计算物理','Condensed matter theory and computation'),t('非常规量子物态研究组','Song-Bo Zhang Group'),t('精选论文 · 完整列表见 Google Scholar','Selected papers · Full list on Google Scholar'),t('研究进展与论文发表','Research and publication updates'),mail][page]+'</p></div></section><div class="wrap block">'+body+'</div>'
+}
+$('main').innerHTML=html;
+$('footer').innerHTML='<div class="wrap row"><div><strong>ZHANG PHYS　·　'+t('张松波课题组','Song-Bo Zhang Group')+'</strong><p>'+t('合肥市金寨路 96 号 · 中国科学技术大学物质科研楼 B0915','Room B0915, Material Science Building, USTC, 96 Jinzhai Road, Hefei')+'</p></div><a href="mailto:'+mail+'">'+mail+'</a></div>';
+if(!page){
+  function change(i){
+    slide=i;
+    const captions=[
+      t('交错磁体的自旋劈裂能带示意图','Spin-split bands in an altermagnet (schematic)'),
+      t('交错磁体中的有限动量配对','Finite-momentum pairing in an altermagnet'),
+      t('错位电荷密度波中的边缘态','Edge modes in shifted charge density waves')
+    ];
+    const image=$('#illustration'),caption=$('#caption');
+    caption.textContent=captions[i];
+    image.dataset.topic=caption.dataset.topic=i;
+    image.setAttribute('aria-label',captions[i]);
+    image.innerHTML=i?'<img alt="" src="fig'+topics[i][4]+'.png">':'<canvas aria-hidden="true"></canvas>';
+    if(!i)drawBands($('.hero canvas'));
+    document.querySelectorAll('.dots button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  }
+  document.querySelectorAll('.dots button').forEach((b,i)=>b.onclick=()=>change(i));
+  change(slide);
+}
+if(page===3){let filter=()=>{$('#results').innerHTML=papers.map(([y,j,a,b],i)=>papers[i].join(' ').toLowerCase().includes($('input').value.trim().toLowerCase())?`<a class="entry paper" href="${link(i)}"><small>${y} · ${j}</small><h3>${a}</h3><p>${b}</p></a>`:'').join('')||t('未找到匹配论文，请更换关键词。','No matches. Try another keyword.')};$('input').oninput=filter;filter()}
+}
+let target;
+document.addEventListener('click',e=>{let a=e.target.closest('a');if(a){target=a.dataset.topic;$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}});
+$('#lang').onclick=()=>{en=!en;if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+(en?'':'?zh')+location.hash);render()};
+$('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));
+window.onhashchange=()=>{render();window.scrollTo(0,0);if(target!==undefined)$('#topic'+target)?.scrollIntoView();target=undefined};render()
