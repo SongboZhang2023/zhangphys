@@ -1,9 +1,122 @@
 const $=q=>document.querySelector(q), ids=['home','research','people','publications','news','join'],ustc='https://faculty.ustc.edu.cn/SongBo_Zhang/zh_CN/',mail='songbozhang@ustc.edu.cn',scholar='https://scholar.google.com/citations?user=h8A3tfwAAAAJ';
 let en=!location.search.includes('zh'),slide=0;
+
+let detachYears;
+function publicationPage(t,title) {
+  const items=typeof scholarPapers!=='undefined' ? scholarPapers : [];
+  const info=typeof scholarInfo!=='undefined' ? scholarInfo : {};
+  const metrics=[];
+  if(items.length)metrics.push(t(`${items.length} 项成果`,`${items.length} works`));
+  if(Number.isFinite(info.citations)){
+    const n=info.citations.toLocaleString('en-US');
+    metrics.push(t(`总被引 ${n} 次`,`${n} citations`));
+  }
+  if(Number.isFinite(info.hIndex))metrics.push(t('h 指数 ','h-index ')+info.hIndex);
+  const date=info.date && /^\d{4}-\d{2}-\d{2}$/.test(info.date)
+    ? `${t('，截至 ',' as of ')}<time datetime="${info.date}">${info.date}</time>` : '';
+  const prompt=t('搜索标题、作者、期刊或年份','Search titles, authors, journals or years');
+  return `<section class="title pub-header"><div class="wrap pub-head">
+    <div><h1>${title}</h1>
+    <p class="pub-metrics">${metrics.join(' &nbsp;·&nbsp; ')}</p>
+    <p class="pub-source">${t('成果清单和引用数据来自 ','Works and citation metrics from ')}<a href="${scholar}">Google Scholar ↗</a>${date}</p></div>
+    ${items.length?`<div class="pub-search"><input id="paper-search" type="search" aria-label="${prompt}" placeholder="${prompt}" aria-controls="results" autocomplete="off"><output for="paper-search" id="pub-status"></output></div>`:''}
+  </div></section>
+  ${items.length?`<div class="wrap pub-library"><aside class="pub-years" aria-label="${t('按年份浏览','Browse by year')}">
+    <b>${t('年份','Year')}</b><div id="year-links"></div>
+  </aside><div id="results"></div></div>`:''}`;
+}
+
+function bindPublications(t) {
+  const input=$('#paper-search');
+  if(!input)return;
+  const escape=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const normalize=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+    .replace(/[‐‑–—-]/g,' ').replace(/[.,]/g,'').replace(/\s+/g,' ').trim();
+  const pi=/\b(?:Song[\s‐‑–-]*Bo|S\.?[\s‐‑–-]*B\.?)\s+Zhang\b|张松波/gi;
+  const label=year=>year || t('年份不详','Undated');
+  // Number the full list once so filtering never changes a reference number.
+  const records=scholarPapers.map(({year,title,authors,venue,url,doi,citations,arxiv,preprintUrl,aliases},i)=>{
+    const authorLine=escape(authors).replace(pi,'<strong>$&</strong>');
+    const names=authorLine.includes('<strong>')?'Song-Bo Zhang SB Zhang 张松波':'';
+    const keywords=normalize([title,authors,venue,label(year),doi,names,arxiv,aliases].join(' '));
+    const id=(doi||'').trim().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i,'');
+    const doiURL=/^10\.\d{4,9}\/\S+$/.test(id)?'https://doi.org/'+id:'';
+    const article=/^https:\/\/scholar\.google\.com\/citations\?/.test(url)?url:scholar;
+    const archive=/^\d{4}\.\d{4,5}$/.test(arxiv||'')?'https://arxiv.org/abs/'+arxiv:'';
+    const href=doiURL||archive||article;
+    const detail=[];
+    if(venue&&!venue.startsWith('arXiv:'))detail.push(`<span class="pub-venue">${escape(venue)} (${year})</span>`);
+    if(doiURL)detail.push(`<a href="${escape(doiURL)}" aria-label="DOI ${escape(id)}">DOI ↗</a>`);
+    if(archive)detail.push(`<a href="${archive}">arXiv:${arxiv} ↗</a>`);
+    detail.push(`<a href="${escape(article)}">Scholar ↗</a>`);
+    if(preprintUrl)detail.push(`<a href="${escape(preprintUrl)}">${t('预印本记录','Preprint record')} ↗</a>`);
+    if(Number.isFinite(citations))detail.push(`<span>${t(`被引 ${citations} 次`,`Cited by ${citations}`)}</span>`);
+    return {year,keywords,html:`<article class="paper">
+      <span class="pub-number">${scholarPapers.length-i}</span>
+      <div><h3><a href="${escape(href)}">${escape(title)}</a></h3>
+      ${authorLine?`<p class="pub-authors">${authorLine}</p>`:''}
+      ${detail.length?`<p class="pub-details">${detail.join('')}</p>`:''}</div>
+    </article>`};
+  });
+
+  const years=$('#year-links'), results=$('#results');
+  let headings=[],buttons=[],active=-1;
+  function highlightYear(){
+    if(!headings.length)return;
+    let i=0;
+    while(i+1<headings.length && headings[i+1].getBoundingClientRect().top<=90)i++;
+    if(window.scrollY>0 && window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-1)i=headings.length-1;
+    if(i===active)return;
+    buttons[active]?.removeAttribute('aria-current');
+    active=i;
+    const button=buttons[i];
+    button.setAttribute('aria-current','true');
+    const list=years.getBoundingClientRect(), box=button.getBoundingClientRect();
+    if(box.left<list.left || box.right>list.right)years.scrollLeft+=box.left-list.left-16;
+    if(box.top<list.top || box.bottom>list.bottom)years.scrollTop+=box.top-list.top-12;
+  }
+  function filter(){
+    const terms=normalize(input.value).split(' ').filter(Boolean);
+    const groups=new Map();
+    let count=0;
+    for(const paper of records){
+      if(!terms.every(word=>/^(19|20)\d{2}$/.test(word)?String(paper.year)===word:paper.keywords.includes(word)))continue;
+      if(!groups.has(paper.year))groups.set(paper.year,[]);
+      groups.get(paper.year).push(paper.html);
+      count++;
+    }
+    $('#pub-status').textContent=terms.length?t(`共 ${count} 篇`,`${count} of ${records.length} publications`):'';
+    $('.pub-years').hidden=!count;
+    const buckets=Array.from(groups);
+    years.innerHTML=buckets.map(([year],i)=>`<button type="button" aria-controls="pub-year-${i}">${label(year)}</button>`).join('');
+    results.innerHTML=buckets.map(([year,list],i)=>`<section class="pub-year">
+      <h2 tabindex="-1" id="pub-year-${i}">${label(year)}<small>${t(`${list.length} 篇`,`${list.length} ${list.length===1?'publication':'publications'}`)}</small></h2>
+      ${list.join('')}</section>`).join('') ||
+      `<p>${t('没有匹配的论文，请尝试其他关键词。','No publications match this search.')}</p>`;
+    headings=Array.from(results.querySelectorAll('h2'));
+    buttons=Array.from(years.querySelectorAll('button'));
+    buttons.forEach((button,i)=>button.onclick=()=>{
+      headings[i].scrollIntoView({block:'start'});
+      headings[i].focus({preventScroll:true});
+    });
+    active=-1;
+    highlightYear();
+  }
+  input.oninput=filter;
+  filter();
+  window.addEventListener('scroll',highlightYear,{passive:true});
+  detachYears=()=>window.removeEventListener('scroll',highlightYear);
+}
+
 function render(){
-const t=(a,b)=>en?b:a,labels=t(['首页','研究方向','团队成员','论文成果','组内动态','加入我们'],['Home','Research','People','Publications','News','Join us']),page=Math.max(0,ids.indexOf(location.hash.slice(1)));
+if(detachYears){detachYears();detachYears=null;}
+const t=(a,b)=>en?b:a,labels=t(['首页','研究方向','团队成员','论文成果','组内动态','加入我们'],['Home','Research','People','Publications','News','Join us']),page=Math.max(0,ids.indexOf(location.hash.slice(1)||(location.pathname.endsWith('/publications.html')?'publications':'home')));
 document.documentElement.lang=t('zh-CN','en');document.title=labels[page]+' | Zhang Phys · '+t('张松波课题组','Song-Bo Zhang Group');
-$('nav').innerHTML=ids.map((id,i)=>'<a class="'+(page===i?'active':'')+'" href="#'+id+'">'+labels[i]+'</a>').join('');
+$('nav').innerHTML=ids.map((id,i)=>{
+  const href=i===3?'publications.html'+(en?'':'?zh'):(location.pathname.endsWith('/publications.html')?'index.html'+(en?'':'?zh'):'')+'#'+id;
+  return '<a class="'+(page===i?'active':'')+'" href="'+href+'">'+labels[i]+'</a>'
+}).join('');
+$('.brand').href=(location.pathname.endsWith('/publications.html')?'index.html'+(en?'':'?zh'):'')+'#home';
 $('#lang').textContent=t('EN','中文');$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
 const bandCaption=t('交错磁体：实空间中反向排列的自旋，动量空间中沿不同方向反号的自旋劈裂','Altermagnet with opposite spins in real space and spin splitting that reverses sign between momentum directions');
 const spinFigure='altermagnet-spins.jpg';
@@ -36,6 +149,7 @@ if(page===0)html=`
   <div>${head(4,'News')}${news.slice(0,4).map(event).join('')}</div>
 </div></section>
 <section class="wrap block">${head(2,'People')}${profile}</section>`;
+else if(page===3)html=publicationPage(t,labels[page]);
 else{
 let body='';
 if(page===1)body=topics.map(([name,q,d,i,f],j)=>{
@@ -45,13 +159,12 @@ if(page===1)body=topics.map(([name,q,d,i,f],j)=>{
   return `<article id="topic${j}" class="feature">${figure}<div><span class="label">${name}</span><h3>${q}</h3><p>${d}</p><a class="more" href="${link(i)}">${papers[i][1]} (${papers[i][0]})</a></div></article>`;
 }).join('');
 if(page===2)body=profile+'<div class="block people">'+group.slice(1).map(([id,a,b,c,d])=>`<a href="${ustc}tdcy/886057/content/${id}.htm">${id<5300?'<img loading="lazy" alt="'+a+'" src="'+id+'.jpg">':'<span class="initial">'+b.split(' ').map(w=>w[0]).join('')+'</span>'}<h3>${t(a,b)}</h3><p>${t(c,d)}</p></a>`).join('')+'</div>';
-if(page===3)body=`<div class="row"><input type="search" aria-label="Search" placeholder="${t('搜索论文标题、作者、期刊或年份','Search titles, authors, journals or years')}"><a href="${scholar}">Google Scholar</a></div><div id="results"></div>`;
 if(page===4)body=news.map(event).join('');
 if(page===5)body='<div class="join">'+[
 [t('本科生毕业设计','Undergraduate thesis'),t('对凝聚态或计算物理感兴趣，欢迎来信聊聊你想探索的问题。可以介绍学过的物理课程、编程经历和可参与的时间。','Tell us which physics questions interest you, the courses you have taken, your programming experience and when you can start.')],
 [t('博士研究生','PhD studies'),t('通过中国科学技术大学未来技术学院物理学专业招收博士生，方向为凝聚态理论。请在来信中说明计划入学年份、研究兴趣和过往科研经历。具体名额和申请时间以当年招生通知为准。','Our PhD research in theoretical condensed matter physics is based in the School of Emerging Technology at USTC. Please include your intended start year, interests and research experience. Consult the current admissions notice for deadlines and availability.')],
 [t('博士后','Postdoctoral research'),t('欢迎有凝聚态理论、超导、磁性或量子输运背景的博士来信交流。建议附上简历、代表作，以及希望独立探索或合作研究的问题。','We welcome inquiries from researchers in condensed matter theory, superconductivity, magnetism and transport. Please send a CV, selected papers and a short description of your research plans.')]].map(([a,b])=>`<article class="entry"><h3>${a}</h3><p>${b}</p><a class="more" href="mailto:${mail}?subject=${encodeURIComponent(a+' · Zhang Phys')}">${t('邮件咨询','Email us')}</a></article>`).join('')+'<a class="primary" href="'+ustc+'zsxx/886069/list/index.htm">'+t('查看中科大招生信息','USTC admissions information')+'</a></div>';
-html='<section class="title"><div class="wrap"><h1>'+labels[page]+'</h1><p>'+[null,t('凝聚态理论与计算物理','Condensed matter theory and computation'),t('非常规量子物态研究组','Song-Bo Zhang Group'),t('精选论文 · 完整列表见 Google Scholar','Selected papers · Full list on Google Scholar'),t('研究进展与论文发表','Research and publication updates'),mail][page]+'</p></div></section><div class="wrap block">'+body+'</div>'
+html='<section class="title"><div class="wrap"><h1>'+labels[page]+'</h1><p>'+[null,t('凝聚态理论与计算物理','Condensed matter theory and computation'),t('非常规量子物态研究组','Song-Bo Zhang Group'),null,t('研究进展与论文发表','Research and publication updates'),mail][page]+'</p></div></section><div class="wrap block">'+body+'</div>'
 }
 $('main').innerHTML=html;
 $('footer').innerHTML='<div class="wrap row"><div><strong>ZHANG PHYS　·　'+t('张松波课题组','Song-Bo Zhang Group')+'</strong><p>'+t('合肥市金寨路 96 号 · 中国科学技术大学物质科研楼 B0915','Room B0915, Material Science Building, USTC, 96 Jinzhai Road, Hefei')+'</p></div><a href="mailto:'+mail+'">'+mail+'</a></div>';
@@ -75,7 +188,7 @@ if(!page){
   document.querySelectorAll('.dots button').forEach((b,i)=>b.onclick=()=>change(i));
   change(slide);
 }
-if(page===3){let filter=()=>{$('#results').innerHTML=papers.map(([y,j,a,b],i)=>papers[i].join(' ').toLowerCase().includes($('input').value.trim().toLowerCase())?`<a class="entry paper" href="${link(i)}"><small>${y} · ${j}</small><h3>${a}</h3><p>${b}</p></a>`:'').join('')||t('未找到匹配论文，请更换关键词。','No matches. Try another keyword.')};$('input').oninput=filter;filter()}
+if(page===3)bindPublications(t);
 }
 let target;
 document.addEventListener('click',e=>{let a=e.target.closest('a');if(a){target=a.dataset.topic;$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}});
