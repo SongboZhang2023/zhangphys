@@ -134,6 +134,55 @@ function peoplePage(t,label,intro){
   </div></div>`;
 }
 
+function homeContent(t,topics,news,link){
+  const artwork=['altermagnetism','superconductivity','topological-states','non-hermitian'];
+  const highlights=[
+    [4,'altermagnet-spins.jpg',1633,963,t('交错磁体的自旋排列及动量空间中的自旋劈裂','Spin order in real space and spin splitting in momentum space'),
+      t('用库仑拖曳探测交错磁性','Probing altermagnetism with Coulomb drag'),
+      t('我们提出，改变电流与晶轴之间的夹角，测量相邻导电层中的横向拖曳电流，就能探测交错磁体的自旋劈裂。','We propose measuring the current induced in a neighboring layer. Its transverse component varies with the angle of the driving current relative to the crystal axes, revealing the spin splitting in an altermagnet.')],
+    [7,'fig0.png',1218,874,t('不同晶向下，配对振幅随距超导界面的距离振荡','Pairing oscillations with distance from the superconducting interface for different crystal orientations'),
+      t('交错磁体中的有限动量库珀配对','Finite-momentum Cooper pairing in altermagnets'),
+      t('我们发现，即使交错磁体的净磁化为零，邻近超导体诱导的库珀对也能获得有限动量。动量大小取决于库珀对的传播方向。','Our calculations show that Cooper pairs induced in an altermagnet by a nearby superconductor can carry finite momentum even at zero net magnetization. The momentum depends on the direction of travel.')],
+    [8,'fig2.png',1390,1166,t('相邻原子链之间存在相位差的电荷密度波模型','Model of a charge density wave with a phase shift between neighboring chains'),
+      t('电荷密度波的边界态','Boundary modes of a charge density wave'),
+      t('通过扫描隧道显微镜，我们在 Ta₂Se₈I 的单层台阶边缘观测到能隙内的边界态。它沿边缘的调制周期与电荷密度波一致。','Using scanning tunneling microscopy, we observed an in-gap state at a single-layer step on Ta₂Se₈I. Its modulation along the edge follows the period of the charge density wave.')]
+  ];
+  const more=(url,label)=>`<a class="home-more" href="${url}" aria-label="${label}">${t('更多','More')} <span aria-hidden="true">→</span></a>`;
+  return `<div class="wrap home-content">
+    <section class="home-panel home-about">
+      <div class="home-heading"><h1>${t('课题组简介','Our Research Group')}</h1>
+        ${more('#research',t('了解研究方向','Explore our research'))}</div>
+      <div class="home-intro">
+        <p>${t('中国科学技术大学张松波课题组从事凝聚态理论与计算物理研究。我们通过理论建模和数值计算，研究量子材料中磁性、超导与拓扑的相互作用。','We are the Song-Bo Zhang group at the University of Science and Technology of China. We use theoretical models and numerical simulations to study how magnetism, superconductivity and topology interact in quantum materials.')}</p>
+        <p class="invite"><a href="#join">${t('欢迎本科生、博士生和博士后加入我们','Undergraduate, PhD and postdoctoral opportunities')} <span aria-hidden="true">→</span></a></p>
+        <h2>${t('研究方向','Research Interests')}</h2>
+        <div class="interests">${topics.map(([name],i)=>`<a href="#research" data-topic="${i}"><img src="research-${artwork[i]}.jpg" width="768" height="512" alt="" decoding="async"><span>${name}</span></a>`).join('')}</div>
+      </div>
+    </section>
+    <div class="home-columns">
+      <section class="home-panel home-highlights">
+        <div class="home-heading"><h2>${t('研究亮点','Highlights')}</h2>
+          ${more('publications.html'+t('?zh',''),t('查看全部论文','View all publications'))}</div>
+        ${highlights.map(([i,image,width,height,alt,title,summary])=>`<article class="highlight">
+          <img src="${image}" width="${width}" height="${height}" loading="lazy" alt="${alt}">
+          <div><h3><a href="${link(i)}">${title}</a></h3>
+            <p>${summary}</p>
+            <a class="highlight-source" href="${link(i)}">${papers[i][1]} (${papers[i][0]}) <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>`).join('')}
+      </section>
+      <section class="home-panel home-news">
+        <div class="home-heading"><h2>${t('组内动态','News')}</h2>
+          ${more('#news',t('查看全部动态','View all news'))}</div>
+        <ul>${news.map(([i,zh,english])=>`<li><a href="${link(i)}">
+          <small><time>${papers[i][0]}</time> · ${papers[i][1]}</small>
+          <span>${t(zh,english)}</span>
+        </a></li>`).join('')}</ul>
+      </section>
+    </div>
+  </div>`;
+}
+
 function render(){
 const t=(a,b)=>en?b:a,labels=t(['首页','研究方向','团队成员','论文成果','组内动态','加入我们'],['Home','Research','People','Publications','News','Join us']),page=Math.max(0,ids.indexOf(location.hash.slice(1)||(location.pathname.endsWith('/publications.html')?'publications':'home')));
 document.documentElement.lang=t('zh-CN','en');document.title=labels[page]+' | Zhang Phys · '+t('张松波课题组','Song-Bo Zhang Group');
@@ -151,9 +200,8 @@ const topics=[
 [t('拓扑量子物态','Topological states'),t('为什么电荷密度波的边界会出现新的电子态？','Why do new electronic states appear at the boundary of a charge density wave?'),t('我们建立准一维链的耦合模型，研究电荷密度波的相对位移如何改变边界能谱，并将理论预测与材料实验中的观测联系起来。','We model coupled chains to understand how shifts between charge density waves shape the boundary spectrum and compare our predictions with experiments.'),8,2],
 [t('非厄米物理','Non-Hermitian physics'),t('磁场能让电子态更集中在样品角落吗？','Can magnetic fields concentrate states at the corners of a sample?'),t('我们研究开放系统中大量本征态聚集到边界的现象，分析磁场对二阶非厄米趋肤效应的影响。','We investigate how a magnetic field enhances the accumulation of eigenstates at corners through the second-order non-Hermitian skin effect.'),9,1]];
 const news=[[0,'交错磁体中的自旋极化约瑟夫森超电流','Spin-polarized Josephson currents in altermagnets'],[1,'无序交错磁体中的边缘金属与相变','Marginal metals and phase transitions in disordered altermagnets'],[2,'非共线反铁磁体中的自旋三重态超导','Spin-triplet superconductivity in noncollinear antiferromagnets'],[3,'自旋与轨道共同作用下的交错磁性','Spin-orbital altermagnetism'],[4,'用库仑拖曳探测交错磁性 · 编辑推荐','Detecting altermagnetism via Coulomb drag · Editors’ Suggestion'],[5,'从自旋团簇构造交错磁体模型 · 编辑推荐','Designing altermagnets from spin clusters · Editors’ Suggestion']];
-const link=i=>papers[i][4].startsWith('http')?papers[i][4]:'https://doi.org/'+papers[i][4],event=([i,a,b])=>'<a class="entry" href="'+link(i)+'"><small>'+papers[i][0]+'　·　'+papers[i][1]+'</small><h3>'+t(a,b)+'</h3></a>',head=(i,title)=>'<div class="row"><h2>'+labels[i]+(en?'':'<small>'+title+'</small>')+'</h2><a href="#'+ids[i]+'">'+t('查看全部','View all')+'</a></div>';
+const link=i=>papers[i][4].startsWith('http')?papers[i][4]:'https://doi.org/'+papers[i][4],event=([i,a,b])=>'<a class="entry" href="'+link(i)+'"><small>'+papers[i][0]+'　·　'+papers[i][1]+'</small><h3>'+t(a,b)+'</h3></a>';
 const intro=t('张松波，合肥国家实验室研究员、中国科学技术大学未来技术学院博士生导师。本科毕业于中山大学，博士毕业于香港大学，曾在德国维尔茨堡大学和瑞士苏黎世大学从事博士后研究。','Song-Bo Zhang is a researcher at Hefei National Laboratory and a doctoral supervisor at USTC. He studied at Sun Yat-sen University and the University of Hong Kong, followed by postdoctoral research in Würzburg and Zürich.');
-const profile='<div class="feature profile"><img src="5270.jpg" alt="Song-Bo Zhang"><div><h3>'+t('张松波研究员','Song-Bo Zhang')+'</h3><p>'+intro+'</p><a class="more" href="'+ustc+'index.htm">'+t('中科大教师主页','USTC profile')+'</a>　<a class="more" href="'+scholar+'">Google Scholar</a></div></div>';
 let html='';
 if(page===0)html=`
 <section class="mast"><div class="wrap hero">
@@ -163,16 +211,7 @@ if(page===0)html=`
     <div class="dots">${topics.slice(0,3).map(([name],i)=>'<button aria-label="'+(i?name:t('磁性与库珀配对','Magnetism and Cooper pairing'))+'" data-slide="'+i+'"></button>').join('')}</div></figcaption>
   </figure>
 </div></section>
-<section class="wrap groupIntro"><h1>${t('课题组简介','Our Research Group')}</h1><div>
-    <p>${t('张松波课题组通过理论建模与数值计算，研究磁性、超导与拓扑之间的联系。','We are the Song-Bo Zhang group at the University of Science and Technology of China. We study how magnetism, superconductivity and topology interact in quantum materials.')}</p>
-    <p class="invite"><a href="#join">${t('欢迎本科生、博士生和博士后加入我们','Undergraduate, PhD and postdoctoral opportunities')} <span>→</span></a></p>
-  </div>
-</section>
-<section class="pale"><div class="wrap block split">
-  <div>${head(1,'Research')}${topics.map(([name,q],i)=>'<a class="topic" href="#research" data-topic="'+i+'"><h3>'+name+'</h3><p>'+q+'</p></a>').join('')}</div>
-  <div>${head(4,'News')}${news.slice(0,4).map(event).join('')}</div>
-</div></section>
-<section class="wrap block">${head(2,'People')}${profile}</section>`;
+${homeContent(t,topics,news,link)}`;
 else if(page===2)html=peoplePage(t,labels[page],intro);
 else if(page===3)html=publicationPage(t,labels[page]);
 else{

@@ -18,7 +18,7 @@ const papers=[
 [2025,'Phys. Rev. Lett. 134, 166701','Design of altermagnetic models from spin clusters','X. Zhu, X. Huo, S. Feng, S. B. Zhang, S. Y. Yang & H. Guo','10.1103/PhysRevLett.134.166701'],
 [2025,'Nature Physics 21, 1250','Topological excitonic insulator with tunable momentum order','M. Hossain, T. Cochran, S. B. Zhang et al.','10.1038/s41567-025-02917-6'],
 [2024,'Nature Communications 15, 1801','Finite-momentum Cooper pairing in proximitized altermagnets','S. B. Zhang, L. Hu & T. Neupert','10.1038/s41467-024-45951-3'],
-[2024,'Nature Physics 20, 1254','Boundary modes of a charge density wave state in a topological material','M. Litskevich, M. Hossain, S. B. Zhang et al.','10.1038/s41567-024-02469-1'],
+[2024,'Nature Physics 20, 1253–1261','Boundary modes of a charge density wave state in a topological material','M. Litskevich, M. Hossain, S. B. Zhang et al.','10.1038/s41567-024-02469-1'],
 [2023,'Phys. Rev. Lett. 131, 116601','Enhancement of second-order non-Hermitian skin effect by magnetic fields','C. A. Li, B. Trauzettel, T. Neupert & S. B. Zhang','10.1103/PhysRevLett.131.116601'],
 [2023,'Phys. Rev. Lett. 130, 106203','Emergent edge modes in shifted quasi-one-dimensional charge density waves','S. B. Zhang, X. Liu, M. Hossain, J. X. Yin, Z. Hasan & T. Neupert','10.1103/PhysRevLett.130.106203'],
 [2020,'Phys. Rev. Research 2, 043025','Topological and holonomic quantum computation based on second-order topological superconductors','S. B. Zhang, W. B. Rui, A. Calzona et al.','10.1103/PhysRevResearch.2.043025']];
