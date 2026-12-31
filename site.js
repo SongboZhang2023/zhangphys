@@ -243,8 +243,7 @@ function homeContent(t,topics,news,link){
         <p class="invite"><a href="#join">${t('欢迎本科生、博士生和博士后加入我们','Undergraduate, PhD and postdoctoral opportunities')} <span aria-hidden="true">→</span></a></p>
         <h2>${t('研究方向','Research Interests')}</h2>
         <div class="interests">
-          ${t('<img class="interest-strip" src="research-overview-710.png" srcset="research-overview-1420.png 2x" width="710" height="218" alt="" loading="lazy">','')}
-          ${topics.map(({name,art,question},i)=>`<a href="#research" data-topic="${i}" aria-label="${name} — ${question}"><img src="research-${art}.jpg" width="768" height="512" alt="" loading="lazy" decoding="async"><span>${name}</span><small>${question}</small></a>`).join('')}
+          ${topics.map(({name,art},i)=>`<a href="#research" data-topic="${i}"><img src="research-${art}.jpg" width="768" height="512" alt="" loading="lazy" decoding="async"><span>${name}</span></a>`).join('')}
         </div>
       </div>
     </section>
@@ -316,13 +315,6 @@ html='<section class="title"><div class="wrap"><h1>'+labels[page]+'</h1><p>'+[nu
 $('main').innerHTML=html;
 $('footer').innerHTML='<div class="wrap row"><div><strong>ZHANG PHYS　·　'+t('张松波课题组','Song-Bo Zhang Group')+'</strong><p>'+t('合肥市金寨路 96 号 · 中国科学技术大学物质科研楼 B0915','Room B0915, Material Science Building, USTC, 96 Jinzhai Road, Hefei')+'</p></div><a href="mailto:'+mail+'">'+mail+'</a></div>';
 if(!page){
-  // Keep the independent, accessible topic links even when the composite is shown.
-  const strip=$('.interest-strip');
-  if(strip){
-    const showOverview=()=>strip.parentElement.classList.add('overview-ready');
-    if(strip.naturalWidth)showOverview();
-    else strip.addEventListener('load',showOverview,{once:true});
-  }
   function change(i){
     slide=i;
     const [src,topic,description]=slides[i];
