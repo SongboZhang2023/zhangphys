@@ -92,25 +92,46 @@ function bindPublications(t) {
   filter();
 }
 
-function peopleSections(t){
+function peoplePage(t,label,intro){
+  const namePair=(zh,en)=>zh===en ? en :
+    t(`<span lang="zh-CN">${zh}</span> <span lang="en">${en}</span>`,
+      `<span lang="en">${en}</span> <span lang="zh-CN">${zh}</span>`);
+  const [leaderId,leaderZh,leaderEn]=group[0];
   const sections=new Map([
-    ['博士后',{heading:t('博士后','Postdocs'),members:[]}],
+    ['博士后',{heading:t('博士后','Postdoctoral Researchers'),members:[]}],
     ['博士生',{heading:t('博士生','PhD Students'),members:[]}],
     ['本科生',{heading:t('本科生','Undergraduates'),members:[]}]
   ]);
-  for(const [id,zhName,enName,zhRole,enRole] of group.slice(1)){
+  for(const [id,zhName,enName,zhRole,enRole,zhStudy,enStudy,hasPhoto] of group.slice(1)){
     const role=zhRole.replace(/^\d{4}\s*级\s*/,'');
     if(!sections.has(role))sections.set(role,{heading:t(role,enRole),members:[]});
-    const name=t(zhName,enName);
-    const portrait=id<5300
+    const portrait=hasPhoto
       ? `<img loading="lazy" alt="" src="${id}.jpg">`
       : `<span class="initial" aria-hidden="true">${enName.split(' ').map(w=>w[0]).join('')}</span>`;
-    const detail=role===zhRole?'':`<p>${t(zhRole,enRole)}</p>`;
-    sections.get(role).members.push(`<a href="${ustc}tdcy/886057/content/${id}.htm">${portrait}<div><h3>${name}</h3>${detail}</div></a>`);
+    const study=t(zhStudy,enStudy);
+    sections.get(role).members.push(`<a class="person-card" href="${ustc}tdcy/886057/content/${id}.htm">
+      ${portrait}<div><h3>${namePair(zhName,enName)}</h3>
+      <p>${t(zhRole,enRole)}</p>${study?`<p class="education">${study.replaceAll('&','&amp;')}</p>`:''}</div>
+    </a>`);
   }
-  return Array.from(sections.values()).filter(s=>s.members.length).map(({heading,members})=>
+  const membersByRole=Array.from(sections.values()).filter(s=>s.members.length).map(({heading,members})=>
     `<section class="member-section"><h2>${heading}</h2><div class="people">${members.join('')}</div></section>`
   ).join('');
+  return `<div class="directory"><div class="wrap">
+    <h1 class="visually-hidden">${label}</h1>
+    <section class="leader-section"><h2>${t('课题组负责人','Group Leader')}</h2>
+      <div class="person-card leader-card">
+        <img src="${leaderId}.jpg" alt="${t(leaderZh,leaderEn)}">
+        <div><h3><a href="${ustc}index.htm">${namePair(leaderZh,leaderEn)}</a></h3>
+          <p>${intro}</p>
+          <a class="leader-mail" href="mailto:${mail}">${mail}</a>
+          <div class="leader-links"><a href="${ustc}index.htm">${t('中科大教师主页','USTC profile')}</a>
+            <a href="${scholar}">Google Scholar</a></div>
+        </div>
+      </div>
+    </section>
+    ${membersByRole}
+  </div></div>`;
 }
 
 function render(){
@@ -152,6 +173,7 @@ if(page===0)html=`
   <div>${head(4,'News')}${news.slice(0,4).map(event).join('')}</div>
 </div></section>
 <section class="wrap block">${head(2,'People')}${profile}</section>`;
+else if(page===2)html=peoplePage(t,labels[page],intro);
 else if(page===3)html=publicationPage(t,labels[page]);
 else{
 let body='';
@@ -161,7 +183,6 @@ if(page===1)body=topics.map(([name,q,d,i,f],j)=>{
     : `<a href="fig${f}.png"><img src="fig${f}.png" alt="${name}"></a>`;
   return `<article id="topic${j}" class="feature">${figure}<div><span class="label">${name}</span><h3>${q}</h3><p>${d}</p><a class="more" href="${link(i)}">${papers[i][1]} (${papers[i][0]})</a></div></article>`;
 }).join('');
-if(page===2)body=profile+peopleSections(t);
 if(page===4)body=news.map(event).join('');
 if(page===5)body='<div class="join">'+[
 [t('本科生毕业设计','Undergraduate thesis'),t('对凝聚态或计算物理感兴趣，欢迎来信聊聊你想探索的问题。可以介绍学过的物理课程、编程经历和可参与的时间。','Tell us which physics questions interest you, the courses you have taken, your programming experience and when you can start.')],

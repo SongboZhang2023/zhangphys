@@ -1,13 +1,14 @@
+// Member profile ID, names, roles, education and portrait availability.
 const group=[
 [5270,'张松波','Song-Bo Zhang','研究员 · 博士生导师','Principal investigator'],
-[5271,'侯锦兴','Jinxing Hou','博士后','Postdoctoral researcher'],
-[5753,'Pritam Chatterjee','Pritam Chatterjee','博士后','Postdoctoral researcher'],
-[5751,'汪然','Ran Wang','博士后','Postdoctoral researcher'],
-[5274,'邵溢青','Yiqing Shao','2025 级博士生','PhD student · 2025'],
-[5275,'宋衍淞','Yansong Song','2025 级博士生','PhD student · 2025'],
-[5273,'王若磐','Ruopan Wang','2026 级博士生','PhD student · 2026'],
-[5272,'马瑞泽','Ruize Ma','本科生','Undergraduate'],
-[5752,'蔡东翰','Donghan Cai','本科生','Undergraduate']];
+[5271,'侯锦兴','Jinxing Hou','博士后','Postdoctoral researcher','博士 · 西湖大学与西北大学','PhD, Westlake University & Northwest University',true],
+[5753,'Pritam Chatterjee','Pritam Chatterjee','博士后','Postdoctoral researcher','博士 · 印度布巴内斯瓦尔物理研究所','PhD, Institute of Physics, Bhubaneswar, India',false],
+[5751,'汪然','Ran Wang','博士后','Postdoctoral researcher','博士 · 中国科学技术大学','PhD, USTC',false],
+[5274,'邵溢青','Yiqing Shao','2025 级博士生','PhD student · 2025','本科 · 北京科技大学','Undergraduate studies at University of Science and Technology Beijing',true],
+[5275,'宋衍淞','Yansong Song','2025 级博士生','PhD student · 2025','本科 · 东北大学','Undergraduate studies at Northeastern University, China',true],
+[5273,'王若磐','Ruopan Wang','2026 级博士生','PhD student · 2026','本科 · 中国科学技术大学','Undergraduate studies at USTC',true],
+[5272,'马瑞泽','Ruize Ma','本科生','Undergraduate','中国科学技术大学','USTC',true],
+[5752,'蔡东翰','Donghan Cai','本科生','Undergraduate','中国科学技术大学','USTC',false]];
 const papers=[
 [2026,'Phys. Rev. Lett. 136, 116701','Spin-Polarized Josephson Supercurrent in Nodeless Altermagnets','C. Li, J. Hou, F. C. Zhang, S. B. Zhang & L. H. Hu','10.1103/ds5z-fxy5'],
 [2026,'Phys. Rev. Lett. 136, 066303','Marginal metals and Kosterlitz-Thouless type phase transition in disordered altermagnets','C. A. Li, B. Fu, H. Guo, B. Trauzettel & S. B. Zhang','10.1103/ssb5-vm9b'],
