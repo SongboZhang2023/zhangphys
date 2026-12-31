@@ -138,10 +138,10 @@ function researchAreas(t){
   return [
     {
       name:t('非常规磁性与超导','Unconventional Magnetism & Superconductivity'),
-      art:'superconductivity',
+      art:'opposite-spins',
       figure:'fig0.png',
       alt:t('交错磁体中配对振幅随传播距离的变化','Pairing amplitude versus distance in an altermagnet'),
-      question:t('净磁化为零的磁体能承载自旋极化的超电流吗？','Can a magnet with zero net magnetization support spin-polarized supercurrents?'),
+      question:t('净磁化为零的磁体能承载自旋极化超电流吗？','Can a magnet with zero net magnetization support spin-polarized supercurrents?'),
       summary:t('我们研究交错磁体和非共线反铁磁体中的自旋排列如何影响超导配对。我们的计算表明，在与超导体接触的交错磁体中，库珀对可以获得有限动量，其大小取决于传播方向。我们还研究如何利用磁序调控约瑟夫森结中的自旋极化超电流。','We study how spin order in altermagnets and noncollinear antiferromagnets shapes superconducting pairing. Our calculations show that Cooper pairs induced in an altermagnet can acquire a momentum that depends on their direction of travel. We also investigate how magnetic order controls spin-polarized supercurrents in Josephson junctions.'),
       works:[
         ['10.1038/s41467-024-45951-3',t('交错磁体中的有限动量配对','Finite-momentum pairing in altermagnets'),'Nat. Commun.'],
@@ -154,8 +154,8 @@ function researchAreas(t){
       art:'topological-states',
       figure:'research-topological-states.jpg',
       alt:t('电流沿拓扑材料边界传播的概念图','Illustration of transport along the boundary of a topological material'),
-      question:t('量子干涉能揭示高阶拓扑吗？','Can quantum interference reveal higher-order topology?'),
-      summary:t('在三维高阶拓扑绝缘体中，电子可以沿两个晶面的交线传播。我们提出用这些铰链态构造干涉仪，通过磁场下的电导振荡探测电子的传播路径。我们也研究外尔半金属的磁输运，以及拓扑材料与超导体接触时出现的约瑟夫森效应。','In a three-dimensional higher-order topological insulator, electrons can travel along the hinges where two surfaces meet. We proposed an interferometer that probes these paths through conductance oscillations in a magnetic field. We also study magnetotransport in Weyl semimetals and Josephson currents in superconducting junctions.'),
+      question:t('材料内部绝缘时，电流为何能沿边缘流动？','Why can current flow along the edges of a material when its interior is insulating?'),
+      summary:t('二维拓扑绝缘体的内部有能隙，边缘却存在跨越能隙的电子态，为电流提供了通道。在三维高阶拓扑绝缘体中，电子还可以沿两个晶面的交线传播。我们提出用这些铰链态构造干涉仪，通过磁场下的电导振荡探测电子的传播路径。我们也研究外尔半金属的磁输运，以及拓扑材料与超导体接触时出现的约瑟夫森效应。','In a two-dimensional topological insulator, electronic states that span the bulk energy gap can carry current along the edges. In three dimensions, electrons can also travel along the hinges of a higher-order topological insulator. We proposed an interferometer that probes these paths through conductance oscillations in a magnetic field. We also study magnetotransport in Weyl semimetals and Josephson currents in superconducting junctions.'),
       works:[
         ['10.1088/1367-2630/18/5/053039',t('外尔半金属的线性磁电导','Linear magnetoconductivity in Weyl semimetals'),'New J. Phys.'],
         ['10.1103/PhysRevLett.127.026803',t('拓扑铰链态的法布里–珀罗干涉','Fabry–Pérot interference of hinge states'),'Phys. Rev. Lett.'],
@@ -167,7 +167,7 @@ function researchAreas(t){
       art:'correlated-electrons',
       figure:'research-correlated-electrons.jpg',
       alt:t('原子链上的电荷密度周期性调制示意图','Illustration of periodic charge density modulations along chains'),
-      question:t('电子关联能产生拓扑激子序吗？','Can electronic correlations give rise to topological excitonic order?'),
+      question:t('电子与空穴能否产生拓扑激子序？','Can electrons and holes give rise to topological excitonic order?'),
       summary:t('我们研究电子与空穴形成的激子如何凝聚，以及激子序与能带拓扑之间的联系。我们还关注 Kagome 金属中的电子向列序，以及电荷密度波如何在材料的台阶边缘产生新的电子态。','We study how electrons and holes form excitons, how these excitons condense and how the resulting order relates to band topology. We also investigate electronic nematicity in kagome metals and boundary states at the step edges of materials with charge density waves.'),
       works:[
         ['10.1038/s41567-024-02469-1',t('电荷密度波的边界态','Boundary modes of a charge density wave'),'Nat. Phys.'],
@@ -180,8 +180,8 @@ function researchAreas(t){
       art:'non-hermitian',
       figure:'fig1.png',
       alt:t('磁场作用下的二阶非厄米趋肤效应','Second-order non-Hermitian skin effect in a magnetic field'),
-      question:t('自旋能在边界积聚，而电荷不发生积聚吗？','Can spins accumulate at a boundary without charge accumulation?'),
-      summary:t('在非厄米系统中，大量本征态可以集中在样品边界。我们研究磁场如何增强角落处的态积聚，以及强关联如何改变这一现象。在非厄米莫特趋肤效应中，自旋可以向边界积聚，而电荷分布仍然均匀。','In non-Hermitian systems, many eigenstates can concentrate at a boundary. We investigate how magnetic fields enhance localization at corners and how interactions change the skin effect. In the non-Hermitian Mott skin effect, spin can accumulate near a boundary while charge stays uniformly distributed.'),
+      question:t('耗散与相互作用如何催生新的量子物态？','How can dissipation and interactions give rise to new quantum phases?'),
+      summary:t('我们研究开放量子系统中耗散、相互作用和拓扑如何共同影响量子态的空间分布。在非厄米系统中，大量本征态可以集中在样品边界。我们研究磁场如何增强角落处的态积聚，以及强关联如何改变这一现象。在非厄米莫特趋肤效应中，自旋可以向边界积聚，而电荷分布仍然均匀。','We study how dissipation, interactions and topology shape the spatial distribution of quantum states in open systems. In non-Hermitian systems, many eigenstates can concentrate at a boundary. We investigate how magnetic fields enhance localization at corners and how interactions change the skin effect. In the non-Hermitian Mott skin effect, spin can accumulate near a boundary while charge stays uniformly distributed.'),
       works:[
         ['10.1103/PhysRevB.106.L121102',t('相互作用下的 Hatano–Nelson 模型','The interacting Hatano–Nelson model'),'Phys. Rev. B'],
         ['10.1103/PhysRevLett.131.116601',t('磁场增强的二阶趋肤效应','Magnetic enhancement of the second-order skin effect'),'Phys. Rev. Lett.'],
@@ -242,7 +242,10 @@ function homeContent(t,topics,news,link){
         <p>${t('我们希望借助人工智能，加速新型量子物态的发现与理解。','We aim to harness artificial intelligence to accelerate the discovery and understanding of novel quantum matter.')}</p>
         <p class="invite"><a href="#join">${t('欢迎本科生、博士生和博士后加入我们','Undergraduate, PhD and postdoctoral opportunities')} <span aria-hidden="true">→</span></a></p>
         <h2>${t('研究方向','Research Interests')}</h2>
-        <div class="interests">${topics.map(({name,art,question},i)=>`<a href="#research" data-topic="${i}"><img src="research-${art}.jpg" width="768" height="512" alt="" decoding="async"><span>${name}</span><small>${question}</small></a>`).join('')}</div>
+        <div class="interests">
+          ${t('<img class="interest-strip" src="research-overview-710.png" srcset="research-overview-1420.png 2x" width="710" height="218" alt="" loading="lazy">','')}
+          ${topics.map(({name,art,question},i)=>`<a href="#research" data-topic="${i}" aria-label="${name} — ${question}"><img src="research-${art}.jpg" width="768" height="512" alt="" loading="lazy" decoding="async"><span>${name}</span><small>${question}</small></a>`).join('')}
+        </div>
       </div>
     </section>
     <div class="home-columns">
@@ -313,6 +316,13 @@ html='<section class="title"><div class="wrap"><h1>'+labels[page]+'</h1><p>'+[nu
 $('main').innerHTML=html;
 $('footer').innerHTML='<div class="wrap row"><div><strong>ZHANG PHYS　·　'+t('张松波课题组','Song-Bo Zhang Group')+'</strong><p>'+t('合肥市金寨路 96 号 · 中国科学技术大学物质科研楼 B0915','Room B0915, Material Science Building, USTC, 96 Jinzhai Road, Hefei')+'</p></div><a href="mailto:'+mail+'">'+mail+'</a></div>';
 if(!page){
+  // Keep the independent, accessible topic links even when the composite is shown.
+  const strip=$('.interest-strip');
+  if(strip){
+    const showOverview=()=>strip.parentElement.classList.add('overview-ready');
+    if(strip.naturalWidth)showOverview();
+    else strip.addEventListener('load',showOverview,{once:true});
+  }
   function change(i){
     slide=i;
     const [src,topic,description]=slides[i];
