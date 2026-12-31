@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 256" width="360" height="256" role="img" aria-labelledby="title">
+<title id="title">Exchange of the two central Majorana zero modes in spacetime</title>
+<defs>
+  <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3faff"/><stop offset="1" stop-color="#c4e3f5"/></linearGradient>
+  <linearGradient id="cyan" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#143e9b"/><stop offset=".55" stop-color="#0aa8d4"/><stop offset="1" stop-color="#123ea6"/></linearGradient>
+  <linearGradient id="ochre" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#cc6416"/><stop offset=".48" stop-color="#ffb324"/><stop offset="1" stop-color="#c94e12"/></linearGradient>
+  <radialGradient id="sphere" cx=".34" cy=".27" r=".75"><stop stop-color="#fff"/><stop offset=".36" stop-color="currentColor"/><stop offset="1" stop-color="#112d55"/></radialGradient>
+  <radialGradient id="blue" cx=".35" cy=".3" r=".7"><stop stop-color="#e4ffff"/><stop offset=".4" stop-color="#129ddd"/><stop offset="1" stop-color="#153781"/></radialGradient>
+  <radialGradient id="gold" cx=".35" cy=".3" r=".7"><stop stop-color="#fff9cf"/><stop offset=".4" stop-color="#ffbd2a"/><stop offset="1" stop-color="#b54c0c"/></radialGradient>
+  <g id="layer">
+    <path d="M48 17L87-17H339L300 17Z" fill="url(#plate)" stroke="#8bb9d8" stroke-width="1.5"/>
+    <path d="M48 17L300 17 339-17V-12L300 22H48Z" fill="#8cb8d3"/>
+    <path d="M73 0H313" stroke="#6593b4" stroke-dasharray="4 4" stroke-width="1.5"/>
+  </g>
+  <g id="ends" fill="url(#sphere)" color="#73a6c6"><circle cx="80" r="8"/><circle cx="306" r="8"/></g>
+</defs>
+<rect width="360" height="256" fill="white"/>
+<use href="#layer" y="193"/><use href="#layer" y="53" opacity=".8"/>
+<path d="M80 193V53M306 193V53" fill="none" stroke="#6a95b7" stroke-width="4" stroke-dasharray="5 5"/>
+<path d="M153 193C153 130 233 116 233 53" fill="none" stroke="url(#cyan)" stroke-width="10"/>
+<path d="M233 193C233 130 153 116 153 53" fill="none" stroke="white" stroke-width="19"/>
+<path d="M233 193C233 130 153 116 153 53" fill="none" stroke="url(#ochre)" stroke-width="10"/>
+<path d="M16 181V70M10 81L16 68 22 81" fill="none" stroke="#284960" stroke-linejoin="round" stroke-width="2.5"/>
+<use href="#ends" y="193"/><use href="#ends" y="53"/>
+<circle cx="153" cy="193" r="12" fill="url(#blue)"/><circle cx="233" cy="53" r="12" fill="url(#blue)"/>
+<circle cx="233" cy="193" r="12" fill="url(#gold)"/><circle cx="153" cy="53" r="12" fill="url(#gold)"/>
+<g font-family="Georgia,serif" font-style="italic" font-size="24" text-anchor="middle" fill="#23455e">
+  <text x="16" y="56">t</text>
+  <text x="80" y="24">γ₁</text><text x="153" y="24" fill="#a4430a">γ₃</text><text x="233" y="24" fill="#0453a1">γ₂</text><text x="306" y="24">γ₄</text>
+  <text x="80" y="242">γ₁</text><text x="153" y="242" fill="#0453a1">γ₂</text><text x="233" y="242" fill="#a4430a">γ₃</text><text x="306" y="242">γ₄</text>
+</g>
+</svg>

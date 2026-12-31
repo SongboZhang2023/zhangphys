@@ -134,18 +134,102 @@ function peoplePage(t,label,intro){
   </div></div>`;
 }
 
+function researchAreas(t){
+  return [
+    {
+      name:t('非常规磁性与超导','Unconventional Magnetism & Superconductivity'),
+      art:'superconductivity',
+      figure:'fig0.png',
+      alt:t('交错磁体中配对振幅随传播距离的变化','Pairing amplitude versus distance in an altermagnet'),
+      question:t('净磁化为零的磁体能承载自旋极化的超电流吗？','Can a magnet with zero net magnetization support spin-polarized supercurrents?'),
+      summary:t('我们研究交错磁体和非共线反铁磁体中的自旋排列如何影响超导配对。我们的计算表明，在与超导体接触的交错磁体中，库珀对可以获得有限动量，其大小取决于传播方向。我们还研究如何利用磁序调控约瑟夫森结中的自旋极化超电流。','We study how spin order in altermagnets and noncollinear antiferromagnets shapes superconducting pairing. Our calculations show that Cooper pairs induced in an altermagnet can acquire a momentum that depends on their direction of travel. We also investigate how magnetic order controls spin-polarized supercurrents in Josephson junctions.'),
+      works:[
+        ['10.1038/s41467-024-45951-3',t('交错磁体中的有限动量配对','Finite-momentum pairing in altermagnets'),'Nat. Commun.'],
+        ['10.1016/j.newton.2025.100379',t('非共线反铁磁体中的自旋三重态配对','Spin-triplet pairing in noncollinear antiferromagnets'),'Newton'],
+        ['10.1103/ds5z-fxy5',t('自旋极化约瑟夫森超电流','Spin-polarized Josephson supercurrents'),'Phys. Rev. Lett.']
+      ]
+    },
+    {
+      name:t('拓扑与量子输运','Topology & Quantum Transport'),
+      art:'topological-states',
+      figure:'research-topological-states.jpg',
+      alt:t('电流沿拓扑材料边界传播的概念图','Illustration of transport along the boundary of a topological material'),
+      question:t('量子干涉能揭示高阶拓扑吗？','Can quantum interference reveal higher-order topology?'),
+      summary:t('在三维高阶拓扑绝缘体中，电子可以沿两个晶面的交线传播。我们提出用这些铰链态构造干涉仪，通过磁场下的电导振荡探测电子的传播路径。我们也研究外尔半金属的磁输运，以及拓扑材料与超导体接触时出现的约瑟夫森效应。','In a three-dimensional higher-order topological insulator, electrons can travel along the hinges where two surfaces meet. We proposed an interferometer that probes these paths through conductance oscillations in a magnetic field. We also study magnetotransport in Weyl semimetals and Josephson currents in superconducting junctions.'),
+      works:[
+        ['10.1088/1367-2630/18/5/053039',t('外尔半金属的线性磁电导','Linear magnetoconductivity in Weyl semimetals'),'New J. Phys.'],
+        ['10.1103/PhysRevLett.127.026803',t('拓扑铰链态的法布里–珀罗干涉','Fabry–Pérot interference of hinge states'),'Phys. Rev. Lett.'],
+        ['10.1103/PhysRevLett.121.226604',t('外尔半金属中的手性约瑟夫森电流','Chirality Josephson current in Weyl semimetals'),'Phys. Rev. Lett.']
+      ]
+    },
+    {
+      name:t('关联电子体系','Correlated Electron Systems'),
+      art:'correlated-electrons',
+      figure:'research-correlated-electrons.jpg',
+      alt:t('原子链上的电荷密度周期性调制示意图','Illustration of periodic charge density modulations along chains'),
+      question:t('电子关联能产生拓扑激子序吗？','Can electronic correlations give rise to topological excitonic order?'),
+      summary:t('我们研究电子与空穴形成的激子如何凝聚，以及激子序与能带拓扑之间的联系。我们还关注 Kagome 金属中的电子向列序，以及电荷密度波如何在材料的台阶边缘产生新的电子态。','We study how electrons and holes form excitons, how these excitons condense and how the resulting order relates to band topology. We also investigate electronic nematicity in kagome metals and boundary states at the step edges of materials with charge density waves.'),
+      works:[
+        ['10.1038/s41567-024-02469-1',t('电荷密度波的边界态','Boundary modes of a charge density wave'),'Nat. Phys.'],
+        ['10.1038/s41563-024-01914-z',t('Kagome 晶格中的向列不稳定性','Nematic instability on a kagome lattice'),'Nat. Mater.'],
+        ['10.1038/s41567-025-02917-6',t('拓扑激子绝缘体','Topological excitonic insulators'),'Nat. Phys.']
+      ]
+    },
+    {
+      name:t('非厄米量子物理','Non-Hermitian Quantum Physics'),
+      art:'non-hermitian',
+      figure:'fig1.png',
+      alt:t('磁场作用下的二阶非厄米趋肤效应','Second-order non-Hermitian skin effect in a magnetic field'),
+      question:t('自旋能在边界积聚，而电荷不发生积聚吗？','Can spins accumulate at a boundary without charge accumulation?'),
+      summary:t('在非厄米系统中，大量本征态可以集中在样品边界。我们研究磁场如何增强角落处的态积聚，以及强关联如何改变这一现象。在非厄米莫特趋肤效应中，自旋可以向边界积聚，而电荷分布仍然均匀。','In non-Hermitian systems, many eigenstates can concentrate at a boundary. We investigate how magnetic fields enhance localization at corners and how interactions change the skin effect. In the non-Hermitian Mott skin effect, spin can accumulate near a boundary while charge stays uniformly distributed.'),
+      works:[
+        ['10.1103/PhysRevB.106.L121102',t('相互作用下的 Hatano–Nelson 模型','The interacting Hatano–Nelson model'),'Phys. Rev. B'],
+        ['10.1103/PhysRevLett.131.116601',t('磁场增强的二阶趋肤效应','Magnetic enhancement of the second-order skin effect'),'Phys. Rev. Lett.'],
+        ['10.1103/PhysRevLett.133.076502',t('非厄米莫特趋肤效应','Non-Hermitian Mott skin effect'),'Phys. Rev. Lett.']
+      ]
+    }
+  ];
+}
+
+function researchSection(t,topics){
+  const byDoi=new Map(scholarPapers.map(p=>[p.doi,p]));
+  return topics.map((area,j)=>{
+    const works=area.works.map(([doi,label,journal])=>{
+      const work=byDoi.get(doi);
+      return `<li><a href="https://doi.org/${doi}"><span>${label}</span><small>${journal} ${work.year} ↗</small></a></li>`;
+    }).join('');
+    const more=j===1?`<aside class="research-aside"><h4>${t('拓扑量子计算','Topological Quantum Computing')}</h4>
+      <p>${t('我们研究如何在二阶拓扑超导体中电控马约拉纳束缚态，并利用它们的编织与融合实现量子门操作。','We study electrical control of Majorana bound states in second-order topological superconductors and explore how braiding and fusion can implement quantum gates.')}</p>
+      <a class="more" href="https://doi.org/10.1103/PhysRevB.102.100503">${t('马约拉纳网络','Majorana networks')} ↗</a>
+      <a class="more" href="https://doi.org/10.1103/PhysRevResearch.2.043025">${t('量子门操作','Quantum gates')} ↗</a></aside>`:'';
+    return `<article id="topic${j}" class="feature area">
+      <a href="${area.figure}"><img width="600" height="405" alt="${area.alt}" src="${area.figure}"></a>
+      <div><h2>${area.name}</h2><h3>${area.question}</h3><p>${area.summary}</p>
+      <ul class="area-works">${works}</ul>
+      ${more}</div>
+    </article>`;
+  }).join('');
+}
+
 function homeContent(t,topics,news,link){
-  const artwork=['altermagnetism','superconductivity','topological-states','non-hermitian'];
+  const paperSource=(i,url=link(i))=>[url,`${papers[i][1]} (${papers[i][0]})`,papers[i][2]];
   const highlights=[
-    [4,'altermagnet-spins.jpg',1633,963,t('交错磁体的自旋排列及动量空间中的自旋劈裂','Spin order in real space and spin splitting in momentum space'),
+    [4,'coulomb-drag','altermagnet-spins.jpg',1633,963,t('交错磁体的自旋排列及动量空间中的自旋劈裂','Spin order in real space and spin splitting in momentum space'),
       t('用库仑拖曳探测交错磁性','Probing altermagnetism with Coulomb drag'),
       t('我们提出，改变电流与晶轴之间的夹角，测量相邻导电层中的横向拖曳电流，就能探测交错磁体的自旋劈裂。','We propose measuring the current induced in a neighboring layer. Its transverse component varies with the angle of the driving current relative to the crystal axes, revealing the spin splitting in an altermagnet.')],
-    [7,'fig0.png',1218,874,t('不同晶向下，配对振幅随距超导界面的距离振荡','Pairing oscillations with distance from the superconducting interface for different crystal orientations'),
+    [7,'cooper-pairing','fig0.png',1218,874,t('不同晶向下，配对振幅随距超导界面的距离振荡','Pairing oscillations with distance from the superconducting interface for different crystal orientations'),
       t('交错磁体中的有限动量库珀配对','Finite-momentum Cooper pairing in altermagnets'),
       t('我们发现，即使交错磁体的净磁化为零，邻近超导体诱导的库珀对也能获得有限动量。动量大小取决于库珀对的传播方向。','Our calculations show that Cooper pairs induced in an altermagnet by a nearby superconductor can carry finite momentum even at zero net magnetization. The momentum depends on the direction of travel.')],
-    [8,'fig2.png',1390,1166,t('相邻原子链之间存在相位差的电荷密度波模型','Model of a charge density wave with a phase shift between neighboring chains'),
+    [8,'charge-density-wave','fig2.png',1390,1166,t('相邻原子链之间存在相位差的电荷密度波模型','Model of a charge density wave with a phase shift between neighboring chains'),
       t('电荷密度波的边界态','Boundary modes of a charge density wave'),
-      t('通过扫描隧道显微镜，我们在 Ta₂Se₈I 的单层台阶边缘观测到能隙内的边界态。它沿边缘的调制周期与电荷密度波一致。','Using scanning tunneling microscopy, we observed an in-gap state at a single-layer step on Ta₂Se₈I. Its modulation along the edge follows the period of the charge density wave.')]
+      t('通过扫描隧道显微镜，我们在 Ta₂Se₈I 的单层台阶边缘观测到能隙内的边界态。它沿边缘的调制周期与电荷密度波一致。','Using scanning tunneling microscopy, we observed an in-gap state at a single-layer step on Ta₂Se₈I. Its modulation along the edge follows the period of the charge density wave.')],
+    [11,'majorana','majorana-braiding.svg',360,256,t('马约拉纳零模交换示意图。时间从下向上，两个中间的零模交换位置。','Exchange of two Majorana zero modes. Time runs upward as the middle two modes exchange positions.'),
+      t('基于二阶拓扑超导体的量子计算','Quantum computation with <span>second-order</span> topological superconductors'),
+      t('我们推导了马约拉纳零模的融合规则，提出了实现非阿贝尔编织和几何量子门的方案。我们还设计了全电控网络，仅用栅压就能产生和编织零模，无需精细调节参数。','We derived fusion rules for Majorana zero modes and proposed protocols for non-Abelian braiding and holonomic quantum gates. We also designed networks in which gate voltages alone can create and braid these modes without fine-tuning.'),
+      [
+        paperSource(11,'https://journals.aps.org/prresearch/abstract/10.1103/PhysRevResearch.2.043025'),
+        ['https://journals.aps.org/prb/abstract/10.1103/PhysRevB.102.100503','Phys. Rev. B 102, 100503(R) (2020)','All-electrically tunable networks of Majorana bound states']
+      ]]
   ];
   const more=(url,label)=>`<a class="home-more" href="${url}" aria-label="${label}">${t('更多','More')} <span aria-hidden="true">→</span></a>`;
   return `<div class="wrap home-content">
@@ -153,21 +237,24 @@ function homeContent(t,topics,news,link){
       <div class="home-heading"><h1>${t('课题组简介','Our Research Group')}</h1>
         ${more('#research',t('了解研究方向','Explore our research'))}</div>
       <div class="home-intro">
-        <p>${t('中国科学技术大学张松波课题组从事凝聚态理论与计算物理研究。我们通过理论建模和数值计算，研究量子材料中磁性、超导与拓扑的相互作用。','We are the Song-Bo Zhang group at the University of Science and Technology of China. We use theoretical models and numerical simulations to study how magnetism, superconductivity and topology interact in quantum materials.')}</p>
+        <p>${t('我们从事凝聚态理论研究，致力于探索非常规量子物态，包括交错磁体、手性超导体和拓扑绝缘体。','We are a condensed matter theory group exploring unconventional quantum states of matter, including altermagnets, chiral superconductors and topological insulators.')}</p>
+        <p>${t('我们尤其关注磁性、超导与拓扑相互交织所产生的新奇物理现象。通过解析理论与数值模拟，研究这些物态的量子输运特性、实验可观测特征及潜在应用。','We are particularly interested in how magnetism, superconductivity and topology intertwine to produce unexpected physical phenomena. Through analytical theory and numerical simulations, we investigate their quantum transport properties, experimental signatures and potential applications.')}</p>
+        <p>${t('我们希望借助人工智能，加速新型量子物态的发现与理解。','We aim to harness artificial intelligence to accelerate the discovery and understanding of novel quantum matter.')}</p>
         <p class="invite"><a href="#join">${t('欢迎本科生、博士生和博士后加入我们','Undergraduate, PhD and postdoctoral opportunities')} <span aria-hidden="true">→</span></a></p>
         <h2>${t('研究方向','Research Interests')}</h2>
-        <div class="interests">${topics.map(([name],i)=>`<a href="#research" data-topic="${i}"><img src="research-${artwork[i]}.jpg" width="768" height="512" alt="" decoding="async"><span>${name}</span></a>`).join('')}</div>
+        <div class="interests">${topics.map(({name,art,question},i)=>`<a href="#research" data-topic="${i}"><img src="research-${art}.jpg" width="768" height="512" alt="" decoding="async"><span>${name}</span><small>${question}</small></a>`).join('')}</div>
       </div>
     </section>
     <div class="home-columns">
       <section class="home-panel home-highlights">
         <div class="home-heading"><h2>${t('研究亮点','Highlights')}</h2>
           ${more('publications.html'+t('?zh',''),t('查看全部论文','View all publications'))}</div>
-        ${highlights.map(([i,image,width,height,alt,title,summary])=>`<article class="highlight">
+        ${highlights.map(([i,anchor,image,width,height,alt,title,summary,sources=[paperSource(i)]])=>`<article class="highlight" id="${anchor}">
           <img src="${image}" width="${width}" height="${height}" loading="lazy" alt="${alt}">
-          <div><h3><a href="${link(i)}">${title}</a></h3>
+          <div><h3><a href="${sources[0][0]}">${title}</a></h3>
             <p>${summary}</p>
-            <a class="highlight-source" href="${link(i)}">${papers[i][1]} (${papers[i][0]}) <span aria-hidden="true">↗</span></a>
+            <div class="highlight-sources">${sources.map(([url,citation,paperTitle])=>
+              `<a class="highlight-source" href="${url}" title="${paperTitle}">${citation} <span aria-hidden="true">↗</span></a>`).join('')}</div>
           </div>
         </article>`).join('')}
       </section>
@@ -192,13 +279,12 @@ $('nav').innerHTML=ids.map((id,i)=>{
 }).join('');
 $('.brand').href=(location.pathname.endsWith('/publications.html')?'index.html'+(en?'':'?zh'):'')+'#home';
 $('#lang').textContent=t('EN','中文');$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
-const bandCaption=t('交错磁体：实空间中反向排列的自旋，动量空间中沿不同方向反号的自旋劈裂','Altermagnet with opposite spins in real space and spin splitting that reverses sign between momentum directions');
-const spinFigure='altermagnet-spins.jpg';
-const topics=[
-[t('交错磁体','Altermagnetism'),t('没有净磁矩的材料能产生自旋极化电流吗？','Can a material with zero net magnetization carry a spin-polarized current?'),t('我们从晶体对称性和自旋排列出发，研究交错磁体中的电子输运。通过计算相邻两层之间的库仑拖曳，我们探索如何从电流的方向识别交错磁序。','We study how crystal symmetry and spin order affect transport. Coulomb drag between adjacent layers offers a way to detect altermagnetic order through the direction of a current.'),4,null],
-[t('非常规超导','Unconventional superconductivity'),t('在磁性材料中，配对电子为何会获得非零总动量？','Why can paired electrons acquire a finite total momentum in a magnet?'),t('当超导体与交错磁体相接时，库珀对进入磁性层，配对关联随距离振荡。我们研究这一现象如何改变约瑟夫森结中的超电流。','At the interface with a superconductor, Cooper pairs enter an altermagnet and pairing correlations oscillate with distance. We investigate how this changes the supercurrent in a Josephson junction.'),7,0],
-[t('拓扑量子物态','Topological states'),t('为什么电荷密度波的边界会出现新的电子态？','Why do new electronic states appear at the boundary of a charge density wave?'),t('我们建立准一维链的耦合模型，研究电荷密度波的相对位移如何改变边界能谱，并将理论预测与材料实验中的观测联系起来。','We model coupled chains to understand how shifts between charge density waves shape the boundary spectrum and compare our predictions with experiments.'),8,2],
-[t('非厄米物理','Non-Hermitian physics'),t('磁场能让电子态更集中在样品角落吗？','Can magnetic fields concentrate states at the corners of a sample?'),t('我们研究开放系统中大量本征态聚集到边界的现象，分析磁场对二阶非厄米趋肤效应的影响。','We investigate how a magnetic field enhances the accumulation of eigenstates at corners through the second-order non-Hermitian skin effect.'),9,1]];
+const topics=researchAreas(t);
+const slides=[
+  ['kagome-silk.webp',0,t('Kagome 晶格上的蓝金三叶结、交替排列的磁铁与等自旋库珀对','Blue and gold trefoil with alternating magnets and an equal-spin Cooper pair over a kagome lattice')],
+  ['fig0.png',0,t('交错磁体中的有限动量配对','Finite-momentum pairing in an altermagnet')],
+  ['fig2.png',2,t('错位电荷密度波中的边缘态','Edge modes in shifted charge density waves')]
+];
 const news=[[0,'交错磁体中的自旋极化约瑟夫森超电流','Spin-polarized Josephson currents in altermagnets'],[1,'无序交错磁体中的边缘金属与相变','Marginal metals and phase transitions in disordered altermagnets'],[2,'非共线反铁磁体中的自旋三重态超导','Spin-triplet superconductivity in noncollinear antiferromagnets'],[3,'自旋与轨道共同作用下的交错磁性','Spin-orbital altermagnetism'],[4,'用库仑拖曳探测交错磁性 · 编辑推荐','Detecting altermagnetism via Coulomb drag · Editors’ Suggestion'],[5,'从自旋团簇构造交错磁体模型 · 编辑推荐','Designing altermagnets from spin clusters · Editors’ Suggestion']];
 const link=i=>papers[i][4].startsWith('http')?papers[i][4]:'https://doi.org/'+papers[i][4],event=([i,a,b])=>'<a class="entry" href="'+link(i)+'"><small>'+papers[i][0]+'　·　'+papers[i][1]+'</small><h3>'+t(a,b)+'</h3></a>';
 const intro=t('张松波，合肥国家实验室研究员、中国科学技术大学未来技术学院博士生导师。本科毕业于中山大学，博士毕业于香港大学，曾在德国维尔茨堡大学和瑞士苏黎世大学从事博士后研究。','Song-Bo Zhang is a researcher at Hefei National Laboratory and a doctoral supervisor at USTC. He studied at Sun Yat-sen University and the University of Hong Kong, followed by postdoctoral research in Würzburg and Zürich.');
@@ -208,7 +294,7 @@ if(page===0)html=`
   <figure>
     <a id="illustration" href="#research"></a>
     <figcaption><a id="caption" href="#research" aria-live="polite"></a>
-    <div class="dots">${topics.slice(0,3).map(([name],i)=>'<button aria-label="'+(i?name:t('磁性与库珀配对','Magnetism and Cooper pairing'))+'" data-slide="'+i+'"></button>').join('')}</div></figcaption>
+    <div class="dots">${slides.map(([, ,description],i)=>'<button aria-label="'+description+'" data-slide="'+i+'"></button>').join('')}</div></figcaption>
   </figure>
 </div></section>
 ${homeContent(t,topics,news,link)}`;
@@ -216,12 +302,7 @@ else if(page===2)html=peoplePage(t,labels[page],intro);
 else if(page===3)html=publicationPage(t,labels[page]);
 else{
 let body='';
-if(page===1)body=topics.map(([name,q,d,i,f],j)=>{
-  const figure=f===null
-    ? `<a href="${spinFigure}" style="min-width:0"><img src="${spinFigure}" width="1633" height="963" style="width:100%;height:auto" alt="${bandCaption}"></a>`
-    : `<a href="fig${f}.png"><img src="fig${f}.png" alt="${name}"></a>`;
-  return `<article id="topic${j}" class="feature">${figure}<div><span class="label">${name}</span><h3>${q}</h3><p>${d}</p><a class="more" href="${link(i)}">${papers[i][1]} (${papers[i][0]})</a></div></article>`;
-}).join('');
+if(page===1)body=researchSection(t,topics);
 if(page===4)body=news.map(event).join('');
 if(page===5)body='<div class="join">'+[
 [t('本科生毕业设计','Undergraduate thesis'),t('对凝聚态或计算物理感兴趣，欢迎来信聊聊你想探索的问题。可以介绍学过的物理课程、编程经历和可参与的时间。','Tell us which physics questions interest you, the courses you have taken, your programming experience and when you can start.')],
@@ -234,19 +315,15 @@ $('footer').innerHTML='<div class="wrap row"><div><strong>ZHANG PHYS　·　'+t(
 if(!page){
   function change(i){
     slide=i;
-    const captions=[
-      t('Kagome 晶格上的蓝金三叶结、交替排列的磁铁与等自旋库珀对','Blue and gold trefoil with alternating magnets and an equal-spin Cooper pair over a kagome lattice'),
-      t('交错磁体中的有限动量配对','Finite-momentum pairing in an altermagnet'),
-      t('错位电荷密度波中的边缘态','Edge modes in shifted charge density waves')
-    ];
+    const [src,topic,description]=slides[i];
     const image=$('#illustration'),caption=$('#caption');
     caption.hidden=i===0;
-    caption.textContent=i?captions[i]:'';
+    caption.textContent=i?description:'';
     caption.parentElement.style.justifyContent=i?'space-between':'center';
-    image.dataset.topic=caption.dataset.topic=i;
-
-    image.setAttribute('aria-label',captions[i]);
-    image.innerHTML=i?'<img alt="" src="fig'+topics[i][4]+'.png">':`<img src="kagome-silk.webp" alt="${captions[0]}" width="1254" height="1254" fetchpriority="high">`;
+    image.dataset.topic=caption.dataset.topic=topic;
+    image.dataset.slide=i;
+    image.setAttribute('aria-label',description);
+    image.innerHTML=i?'<img alt="" src="'+src+'">':`<img src="${src}" alt="${description}" width="1254" height="1254" fetchpriority="high">`;
     document.querySelectorAll('.dots button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
   }
   document.querySelectorAll('.dots button').forEach((b,i)=>b.onclick=()=>change(i));
@@ -256,6 +333,18 @@ if(page===3)bindPublications(t);
 }
 let target;
 document.addEventListener('click',e=>{let a=e.target.closest('a');if(a){target=a.dataset.topic;$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}});
-$('#lang').onclick=()=>{en=!en;if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+(en?'':'?zh')+location.hash);render()};
+$('#lang').onclick=()=>{en=!en;if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+(en?'':'?zh')+location.hash);render();linkedHighlight()?.scrollIntoView()};
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));
-window.onhashchange=()=>{render();window.scrollTo(0,0);if(target!==undefined)$('#topic'+target)?.scrollIntoView();target=undefined};render()
+function linkedHighlight(){
+  const item=document.getElementById?.(location.hash.slice(1));
+  return item?.matches('.highlight')?item:null;
+}
+window.onhashchange=()=>{
+  render();
+  const destination=target!==undefined?$('#topic'+target):linkedHighlight();
+  if(destination)destination.scrollIntoView();
+  else window.scrollTo(0,0);
+  target=undefined;
+};
+render();
+linkedHighlight()?.scrollIntoView();
