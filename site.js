@@ -1,17 +1,26 @@
 const $=q=>document.querySelector(q), ids=['home','research','people','publications','news','join'],ustc='https://faculty.ustc.edu.cn/SongBo_Zhang/zh_CN/',mail='songbozhang@ustc.edu.cn',scholar='https://scholar.google.com/citations?user=h8A3tfwAAAAJ';
 let en=!location.search.includes('zh'),slide=0;
 
-let detachYears;
 function publicationPage(t,title) {
   const items=typeof scholarPapers!=='undefined' ? scholarPapers : [];
+  const info=typeof scholarInfo!=='undefined' ? scholarInfo : {};
+  const metrics=[];
+  if(items.length)metrics.push(t(`${items.length} 项成果`,`${items.length} works`));
+  if(Number.isFinite(info.citations)){
+    const n=info.citations.toLocaleString('en-US');
+    metrics.push(t(`总被引 ${n} 次`,`${n} citations`));
+  }
+  if(Number.isFinite(info.hIndex))metrics.push(t('h 指数 ','h-index ')+info.hIndex);
+  const date=info.date && /^\d{4}-\d{2}-\d{2}$/.test(info.date)
+    ? `${t('，截至 ',' as of ')}<time datetime="${info.date}">${info.date}</time>` : '';
   const prompt=t('搜索标题、作者、期刊或年份','Search titles, authors, journals or years');
   return `<section class="title pub-header"><div class="wrap pub-head">
-    <h1>${title}</h1>
+    <div><h1>${title}</h1>
+    <p class="pub-metrics">${metrics.join(' &nbsp;·&nbsp; ')}</p>
+    <p class="pub-source">${t('成果清单和引用数据来自 ','Works and citation metrics from ')}<a href="${scholar}">Google Scholar ↗</a>${date}</p></div>
     ${items.length?`<div class="pub-search"><input id="paper-search" type="search" aria-label="${prompt}" placeholder="${prompt}" aria-controls="results" autocomplete="off"><output for="paper-search" id="pub-status"></output></div>`:''}
   </div></section>
-  ${items.length?`<div class="wrap pub-library"><aside class="pub-years" aria-label="${t('按年份浏览','Browse by year')}">
-    <b>${t('年份','Year')}</b><div id="year-links"></div> 
-  </aside><div id="results"></div></div>`:''}`;
+  ${items.length?`<div class="wrap pub-library"><div id="results"></div></div>`:''}`;
 }
 
 function bindPublications(t) {
@@ -62,22 +71,7 @@ function bindPublications(t) {
     </article>`};
   });
 
-  const years=$('#year-links'), results=$('#results');
-  let headings=[],buttons=[],active=-1;
-  function highlightYear(){
-    if(!headings.length)return;
-    let i=0;
-    while(i+1<headings.length && headings[i+1].getBoundingClientRect().top<=90)i++;
-    if(window.scrollY>0 && window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-1)i=headings.length-1;
-    if(i===active)return;
-    buttons[active]?.removeAttribute('aria-current');
-    active=i;
-    const button=buttons[i];
-    button.setAttribute('aria-current','true');
-    const list=years.getBoundingClientRect(), box=button.getBoundingClientRect();
-    if(box.left<list.left || box.right>list.right)years.scrollLeft+=box.left-list.left-16;
-    if(box.top<list.top || box.bottom>list.bottom)years.scrollTop+=box.top-list.top-12;
-  }
+  const results=$('#results');
   function filter(){
     const terms=normalize(input.value).split(' ').filter(Boolean);
     const groups=new Map();
@@ -89,30 +83,37 @@ function bindPublications(t) {
       count++;
     }
     $('#pub-status').textContent=terms.length?t(`共 ${count} 篇`,`${count} of ${records.length} publications`):'';
-    $('.pub-years').hidden=!count;
-    const buckets=Array.from(groups);
-    years.innerHTML=buckets.map(([year],i)=>`<button type="button" aria-controls="pub-year-${i}">${label(year)}</button>`).join('');
-    results.innerHTML=buckets.map(([year,list],i)=>`<section class="pub-year">
-      <h2 tabindex="-1" id="pub-year-${i}">${label(year)}<small>${t(`${list.length} 篇`,`${list.length} ${list.length===1?'publication':'publications'}`)}</small></h2>
+    results.innerHTML=Array.from(groups).map(([year,list],i)=>`<section class="pub-year">
+      <h2 id="pub-year-${i}">${label(year)}<small>${t(`${list.length} 篇`,`${list.length} ${list.length===1?'publication':'publications'}`)}</small></h2>
       ${list.join('')}</section>`).join('') ||
       `<p>${t('没有匹配的论文，请尝试其他关键词。','No publications match this search.')}</p>`;
-    headings=Array.from(results.querySelectorAll('h2'));
-    buttons=Array.from(years.querySelectorAll('button'));
-    buttons.forEach((button,i)=>button.onclick=()=>{
-      headings[i].scrollIntoView({block:'start'});
-      headings[i].focus({preventScroll:true});
-    });
-    active=-1;
-    highlightYear();
   }
   input.oninput=filter;
   filter();
-  window.addEventListener('scroll',highlightYear,{passive:true});
-  detachYears=()=>window.removeEventListener('scroll',highlightYear);
+}
+
+function peopleSections(t){
+  const sections=new Map([
+    ['博士后',{heading:t('博士后','Postdocs'),members:[]}],
+    ['博士生',{heading:t('博士生','PhD Students'),members:[]}],
+    ['本科生',{heading:t('本科生','Undergraduates'),members:[]}]
+  ]);
+  for(const [id,zhName,enName,zhRole,enRole] of group.slice(1)){
+    const role=zhRole.replace(/^\d{4}\s*级\s*/,'');
+    if(!sections.has(role))sections.set(role,{heading:t(role,enRole),members:[]});
+    const name=t(zhName,enName);
+    const portrait=id<5300
+      ? `<img loading="lazy" alt="" src="${id}.jpg">`
+      : `<span class="initial" aria-hidden="true">${enName.split(' ').map(w=>w[0]).join('')}</span>`;
+    const detail=role===zhRole?'':`<p>${t(zhRole,enRole)}</p>`;
+    sections.get(role).members.push(`<a href="${ustc}tdcy/886057/content/${id}.htm">${portrait}<div><h3>${name}</h3>${detail}</div></a>`);
+  }
+  return Array.from(sections.values()).filter(s=>s.members.length).map(({heading,members})=>
+    `<section class="member-section"><h2>${heading}</h2><div class="people">${members.join('')}</div></section>`
+  ).join('');
 }
 
 function render(){
-if(detachYears){detachYears();detachYears=null;}
 const t=(a,b)=>en?b:a,labels=t(['首页','研究方向','团队成员','论文成果','组内动态','加入我们'],['Home','Research','People','Publications','News','Join us']),page=Math.max(0,ids.indexOf(location.hash.slice(1)||(location.pathname.endsWith('/publications.html')?'publications':'home')));
 document.documentElement.lang=t('zh-CN','en');document.title=labels[page]+' | Zhang Phys · '+t('张松波课题组','Song-Bo Zhang Group');
 $('nav').innerHTML=ids.map((id,i)=>{
@@ -160,7 +161,7 @@ if(page===1)body=topics.map(([name,q,d,i,f],j)=>{
     : `<a href="fig${f}.png"><img src="fig${f}.png" alt="${name}"></a>`;
   return `<article id="topic${j}" class="feature">${figure}<div><span class="label">${name}</span><h3>${q}</h3><p>${d}</p><a class="more" href="${link(i)}">${papers[i][1]} (${papers[i][0]})</a></div></article>`;
 }).join('');
-if(page===2)body=profile+'<div class="block people">'+group.slice(1).map(([id,a,b,c,d])=>`<a href="${ustc}tdcy/886057/content/${id}.htm">${id<5300?'<img loading="lazy" alt="'+a+'" src="'+id+'.jpg">':'<span class="initial">'+b.split(' ').map(w=>w[0]).join('')+'</span>'}<h3>${t(a,b)}</h3><p>${t(c,d)}</p></a>`).join('')+'</div>';
+if(page===2)body=profile+peopleSections(t);
 if(page===4)body=news.map(event).join('');
 if(page===5)body='<div class="join">'+[
 [t('本科生毕业设计','Undergraduate thesis'),t('对凝聚态或计算物理感兴趣，欢迎来信聊聊你想探索的问题。可以介绍学过的物理课程、编程经历和可参与的时间。','Tell us which physics questions interest you, the courses you have taken, your programming experience and when you can start.')],

@@ -1,4 +1,5 @@
 // Public Google Scholar profile h8A3tfwAAAAJ. Journal versions and preprints are linked together.
+const scholarInfo={"date": "2026-12-30", "citations": 2691, "hIndex": 27};
 const scholarPapers=[
 {"year": 2026, "title": "Continuously Tunable Spin Supercurrents through Magnetic Symmetry Breaking in Compensated Magnets", "authors": "T Zou, Song-Bo Zhang, Q Liu", "venue": "arXiv:2612.25809", "url": "https://scholar.google.com/citations?view_op=view_citation&user=h8A3tfwAAAAJ&citation_for_view=h8A3tfwAAAAJ:vRqMK49ujn8C", "doi": "", "arxiv": "2612.25809", "corresponding": ["Song-Bo Zhang", "Q Liu"], "aliases": "T Zou, SB Zhang, Q Liu"},
 {"year": 2026, "title": "Spin-Polarized Majorana Modes from Andreev Confinement in an Altermagnetic Strip", "authors": "YY Li, Song-Bo Zhang", "venue": "arXiv:2611.40484", "url": "https://scholar.google.com/citations?view_op=view_citation&user=h8A3tfwAAAAJ&citation_for_view=h8A3tfwAAAAJ:08ZZubdj9fEC", "doi": "", "arxiv": "2611.40484", "corresponding": ["YY Li", "Song-Bo Zhang"], "aliases": "YY Li, SB Zhang"},
