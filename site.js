@@ -214,9 +214,9 @@ function researchSection(t,topics){
 function homeContent(t,topics,news,link){
   const paperSource=(i,url=link(i))=>[url,`${papers[i][1]} (${papers[i][0]})`,papers[i][2]];
   const highlights=[
-    [4,'coulomb-drag','altermagnet-spins.jpg',1633,963,t('交错磁体的自旋排列及动量空间中的自旋劈裂','Spin order in real space and spin splitting in momentum space'),
-      t('用库仑拖曳探测交错磁性','Probing altermagnetism with Coulomb drag'),
-      t('我们提出，改变电流与晶轴之间的夹角，测量相邻导电层中的横向拖曳电流，就能探测交错磁体的自旋劈裂。','We propose measuring the current induced in a neighboring layer. Its transverse component varies with the angle of the driving current relative to the crystal axes, revealing the spin splitting in an altermagnet.')],
+    [0,'josephson','altermagnet-spins.jpg',1633,963,t('交错磁体的自旋排列及动量空间中的自旋劈裂','Spin order in real space and spin splitting in momentum space'),
+      t('交错磁体中的自旋极化约瑟夫森超电流','Spin-polarized Josephson supercurrent in nodeless altermagnets'),
+      t('我们预言，净磁化为零的无节点交错磁体也能承载自旋极化超电流。沿特定晶向，超电流完全由等自旋三重态库珀对承载，两个能谷分别贡献 ↑↑ 和 ↓↓ 配对。','We predict that a nodeless altermagnet can carry a spin-polarized supercurrent despite its zero net magnetization. For certain junction orientations, only equal-spin triplet pairs carry the current, with ↑↑ pairs from one valley and ↓↓ pairs from the other.')],
     [7,'cooper-pairing','fig0.png',1218,874,t('不同晶向下，配对振幅随距超导界面的距离振荡','Pairing oscillations with distance from the superconducting interface for different crystal orientations'),
       t('交错磁体中的有限动量库珀配对','Finite-momentum Cooper pairing in altermagnets'),
       t('我们发现，即使交错磁体的净磁化为零，邻近超导体诱导的库珀对也能获得有限动量。动量大小取决于库珀对的传播方向。','Our calculations show that Cooper pairs induced in an altermagnet by a nearby superconductor can carry finite momentum even at zero net magnetization. The momentum depends on the direction of travel.')],
